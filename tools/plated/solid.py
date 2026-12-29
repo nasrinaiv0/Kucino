@@ -38,6 +38,11 @@ def read(field, spots):
     return map_coordinates(np.asarray(field, float), (spots[..., 1], spots[..., 0]), order=1, mode="nearest")
 
 
+def drawn(line):
+    """The inside of an outline that was traced on the crop."""
+    return cv2.fillPoly(np.zeros((SIZE, SIZE), np.uint8), [np.round(line).astype(np.int32)], 1) > 0
+
+
 def normals(points, faces):
     a, b, c = points[faces].transpose(1, 0, 2)
     weight = np.cross(b - a, c - a)
@@ -51,7 +56,7 @@ def surface(points, faces, spots, tone=None):
     white = np.full((len(points), 3), 255.) if tone is None else tone
     facing = normals(points, faces)
     # Thinning can leave a corner that no face with an area touches. It faces up, like the food.
-    facing[np.linalg.norm(facing, axis=1) < .5] = (0, 0, 1)
+    facing[np.linalg.norm(facing, axis=1) < .9999] = (0, 0, 1)
     return Surface(points, facing, white, spots / SIZE, faces)
 
 
@@ -80,7 +85,11 @@ def lathe(section, columns, spots):
     """Turns a profile of (radius, height) from the middle underneath to the middle on top."""
     r, z = np.array(section, float).T
     a = np.linspace(0, TAU, columns + 1)
-    points = np.stack((np.outer(r, np.cos(a)), np.outer(r, np.sin(a)), np.outer(z, np.ones_like(a))), -1)
+    return turned(np.stack((np.outer(r, np.cos(a)), np.outer(r, np.sin(a)), np.outer(z, np.ones_like(a))), -1), spots)
+
+
+def turned(points, spots):
+    """The skin over rows of places. Each row runs once round and ends where it began."""
     index = np.arange(points[..., 0].size).reshape(points.shape[:2])
     p, q, s, t = index[:-1, :-1], index[:-1, 1:], index[1:, 1:], index[1:, :-1]
     faces = np.concatenate((np.stack((p, q, s), -1).reshape(-1, 3), np.stack((p, s, t), -1).reshape(-1, 3)))
@@ -97,16 +106,19 @@ def lathe(section, columns, spots):
                    faces[keep])
 
 
-def bed(tall, frame, reach, most, step=1.7):
-    """The food as one raised skin, a disc of radius `reach`."""
+def bed(tall, frame, reach, most, step=1.7, edge=None):
+    """The food as one raised skin, a disc of radius `reach`, or as far as `edge` lets it (oval.py)."""
     count = int(SIZE / step)
     y, x = np.mgrid[:count, :count] * step
     here = frame.place(np.stack((x, y), -1))
-    away = np.hypot(here[..., 0], here[..., 1])
+    away, onto = edge(here) if edge else (np.hypot(here[..., 0], here[..., 1]), None)
     far = reach + frame.cm * step * 1.5
     # The outermost corners slide onto the edge, so it is round and not a staircase.
-    share = np.where((away > reach) & (away < far), reach / np.maximum(away, 1e-6), 1)
-    here = here * share[..., None]
+    if edge:
+        here = np.where((away > reach)[..., None], onto, here)
+    else:
+        share = np.where((away > reach) & (away < far), reach / np.maximum(away, 1e-6), 1)
+        here = here * share[..., None]
     inside = away < far
     index = np.arange(count * count).reshape(count, count)
     a, b, c, d = (index[:-1, :-1], index[:-1, 1:], index[1:, 1:], index[1:, :-1])
@@ -135,15 +147,9 @@ def outline(mask, frame, gap):
     return line if (x * np.roll(y, -1) - y * np.roll(x, -1)).sum() > 0 else line[::-1]
 
 
-def piece(mask, tall, floor, frame, thick, gap=.13, round_=.22, belly=.12, rim_in=.07, side_in=.8):
-    """One piece as a closed solid: the photographed top, a rounded edge, sides and an underside."""
-    edge = outline(mask, frame, gap)
+def filled(edge, frame, gap):
+    """Even places inside a closed line, and the triangles between them. The line itself comes first."""
     count = len(edge)
-    out = unit(np.column_stack((np.roll(edge, -1, 0) - np.roll(edge, 1, 0), np.zeros(count))))
-    out = np.stack((out[:, 1], -out[:, 0]), -1)
-    # Where the edge leans is read over a longer stretch, or its small steps would flute the side.
-    for _ in range(10):
-        out = unit(np.roll(out, 1, 0) + 2 * out + np.roll(out, -1, 0))
     low, high = edge.min(0), edge.max(0)
     rows = np.arange(low[1], high[1], gap * .87)
     spread = [np.column_stack((np.arange(low[0] + (i % 2) * gap / 2, high[0], gap), np.full(1, y).repeat(
@@ -162,6 +168,19 @@ def piece(mask, tall, floor, frame, thick, gap=.13, round_=.22, belly=.12, rim_i
     a, b = y - x, z - x
     flip = a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0] < 0
     faces[flip] = faces[flip][:, ::-1]
+    return flat, faces, away
+
+
+def piece(mask, tall, floor, frame, thick, gap=.13, round_=.22, belly=.12, rim_in=.07, side_in=.8, side_most=.5):
+    """One piece as a closed solid: the photographed top, a rounded edge, sides and an underside."""
+    edge = outline(mask, frame, gap)
+    count = len(edge)
+    out = unit(np.column_stack((np.roll(edge, -1, 0) - np.roll(edge, 1, 0), np.zeros(count))))
+    out = np.stack((out[:, 1], -out[:, 0]), -1)
+    # Where the edge leans is read over a longer stretch, or its small steps would flute the side.
+    for _ in range(10):
+        out = unit(np.roll(out, 1, 0) + 2 * out + np.roll(out, -1, 0))
+    flat, faces, away = filled(edge, frame, gap)
     top = read(tall, frame.spot(flat))
     near = np.minimum(read(away, frame.spot(flat)), round_)
     near[:count] = 0
@@ -181,7 +200,7 @@ def piece(mask, tall, floor, frame, thick, gap=.13, round_=.22, belly=.12, rim_i
         deep = np.clip(lower - read(floor, frame.spot(place)), .05, thick)
         drop = lower - (deep + .14 if share is None else deep * share)
         points.append(np.column_stack((place, drop)))
-        places.append(frame.spot(edge - out * (rim_in + min(thick * (share or 1) * side_in, .5))))
+        places.append(frame.spot(edge - out * (rim_in + min(thick * (share or 1) * side_in, side_most))))
         now = np.arange(total, total + count)
         after, then = np.roll(before, -1), np.roll(now, -1)
         tris += [np.stack((before, now, then), -1), np.stack((before, then, after), -1)]

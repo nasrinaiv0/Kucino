@@ -17,7 +17,7 @@ const TOP = 32
  * which arrives once the large one has left. The large heading is still there for a screen
  * reader, so the small copy is only for the eye.
  */
-export function head(name: string, ...buttons: (HTMLElement | null | undefined)[]) {
+export function head(name: string, ...buttons: (Element | null | undefined)[]) {
   const small = el('span', 'top-name', el('span', 'material', name))
   small.setAttribute('aria-hidden', 'true')
   return el('div', 'top', small, ...buttons)

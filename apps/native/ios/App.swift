@@ -39,6 +39,10 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
     private var policy = Navigation(sources: [])
     private var page: WKWebView?
     private var voice: Voice?
+    /// One for the app's whole life, so that it hears of purchases whatever page is loaded.
+    private let shop = Shop()
+    /// Lies exactly under the page, so what it measures is in the page's own points.
+    private let room = Room()
     private var status: UIContentUnavailableView?
     /// When iOS last took the page's process away.
     private var lost = Date.distantPast
@@ -116,9 +120,10 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         if Glass.isOffered {
             config.userContentController.addScriptMessageHandler(Glass(), contentWorld: .page, name: Glass.name)
         }
-        config.userContentController.add(Shell(), name: Shell.name)
+        config.userContentController.add(Shell(room: room), name: Shell.name)
         let voice = Voice()
         config.userContentController.add(voice, name: Voice.name)
+        config.userContentController.add(shop, name: Shop.name)
         let cloud = Cloud.isOffered ? Cloud() : nil
         if let cloud {
             config.userContentController.addScriptMessageHandler(cloud, contentWorld: .page, name: Cloud.name)
@@ -127,6 +132,12 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         config.allowsInlineMediaPlayback = true
         config.allowsAirPlayForMediaPlayback = false
         config.mediaTypesRequiringUserActionForPlayback = .all
+        #if KUCINO_PICTURES
+        Pictures.prepare(config)
+        let opening = Pictures.opening(home)
+        #else
+        let opening = home
+        #endif
         let web = WKWebView(frame: view.bounds, configuration: config)
         web.navigationDelegate = self
         web.uiDelegate = self
@@ -145,11 +156,17 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         page = web
         cloud?.watch(web)
         voice.serve(web)
+        shop.serve(web)
         self.voice = voice
         view.insertSubview(web, at: 0)
+        room.frame = view.bounds
+        view.insertSubview(room, belowSubview: web)
         statusTap.frame = view.bounds
         view.insertSubview(statusTap, belowSubview: web)
-        web.load(URLRequest(url: home, timeoutInterval: 15))
+        #if KUCINO_PICTURES
+        Pictures.watch(web, in: view)
+        #endif
+        web.load(URLRequest(url: opening, timeoutInterval: 15))
     }
 
     func leave() {
@@ -256,6 +273,9 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         guard webView === page else { return }
         let failure = error as NSError
         if failure.domain == NSURLErrorDomain && failure.code == NSURLErrorCancelled { return }
+        #if KUCINO_PICTURES
+        Pictures.fault("The page did not load: \(failure.localizedDescription) (\(failure.domain) \(failure.code))")
+        #endif
         unavailable()
     }
 
@@ -264,6 +284,9 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
     /// cannot stay, and then the person is asked.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         guard webView === page else { return }
+        #if KUCINO_PICTURES
+        Pictures.fault("iOS took the page's process away")
+        #endif
         let before = lost
         lost = Date()
         guard lost.timeIntervalSince(before) > 60, let home = URL(string: Navigation.home)
@@ -284,6 +307,9 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
     }
 
     private func unavailable() {
+        #if KUCINO_PICTURES
+        Pictures.fault("The app says: Recipes unavailable")
+        #endif
         UIApplication.shared.isIdleTimerDisabled = false
         voice?.close()
         voice = nil

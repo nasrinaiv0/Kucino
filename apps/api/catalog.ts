@@ -116,7 +116,10 @@ export class Catalog {
           author: source.author,
           servings,
           thumbnails: scene?.ingredients.map((b) => b.thumb) ?? [],
-          ingredients: ingredients.map(({ name, ingredientId }) => ({ name, ingredientId })),
+          ingredients: ingredients.map(({ name, ingredientId }) => ({
+            ...{ name, ingredientId },
+            held: this.#facts.held(ingredientId),
+          })),
           preview: scene?.preview ?? this.#media.preview(recipe, actor),
           facts: this.#facts.of(recipe),
         }

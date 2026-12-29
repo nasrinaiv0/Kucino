@@ -1,0 +1,90 @@
+# Every check of the web app, on every change that is proposed for main: types, style, unit tests,
+# the build, and each browser test. No secret is read and nothing is published.
+# The runners are GitHub's own, which cost nothing while the repository is public; if it ever
+# becomes private, the jobs do not start, so that no bill can come from here.
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, types and unit tests
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        name: Node 24
+        run: |
+          at=$(ls -d "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin | sort -V | tail -1)
+          echo "$at" >> "$GITHUB_PATH"
+          "$at/node" --version
+      - &packages
+        name: Packages
+        run: npm ci --no-audit --no-fund
+      - name: Build
+        run: npm run -s build
+      - name: Types
+        run: npm run -s typecheck
+      - name: Style
+        run: npm run -s lint
+      - name: Unit tests
+        run: npm test
+      - name: Pack the build for the browser tests
+        run: tar -cf build.tar build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build
+          path: build.tar
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  browser:
+    name: Browser tests ${{ matrix.part }} of 8
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *node
+      - *packages
+      - name: The browser
+        run: npx playwright install --with-deps chromium
+      - name: The build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name build
+          tar -xf build.tar && rm build.tar
+      - name: Browser tests
+        run: npx playwright test --project=chromium --shard="$PART/8" --trace off --reporter=list
+        env:
+          PART: ${{ matrix.part }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: failed-${{ matrix.part }}
+          path: artifacts/playwright
+          retention-days: 7
+          if-no-files-found: ignore

@@ -99,7 +99,7 @@ test('photos enlarge on a cylinder that turns both ways and closes', async ({ pa
   const shots = page.locator('.shot')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   // The owner's own pictures, and none from anywhere else.
-  await expect(shots).toHaveCount(4)
+  await expect(shots).toHaveCount(5)
   const total = await shots.count()
   await shots.nth(1).click()
   const dialog = page.getByRole('dialog')

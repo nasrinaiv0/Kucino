@@ -240,7 +240,9 @@
   }
 
   /* The week in the chat: seven rows of pictures, read across like a calendar. */
-  .plan[data-mode="week"] .page-scroll > :is(.plan-start, .brief, .plan-privacy, .plan-note, .plan-grid) {
+  .plan[data-mode="week"]
+    :is(.plan-talking, .plan-show)
+    > :is(.plan-start, .brief, .plan-privacy, .plan-note, .plan-grid) {
     display: none;
   }
   .plan-week {

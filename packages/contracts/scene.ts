@@ -1,4 +1,4 @@
-import type { DishFacts } from './nutrition.ts'
+import type { DishFacts, Held } from './nutrition.ts'
 import type { Local } from './recipe.ts'
 
 export type Tier = 'lite' | 'full'
@@ -52,6 +52,7 @@ export type RecipeCard = {
   author: string
   servings: number | null
   thumbnails: (FileRef | null)[]
-  ingredients: { ingredientId: string; name: Local }[]
+  /** What each holds of the foods that cause allergies. A card kept from an older version does not say. */
+  ingredients: { ingredientId: string; name: Local; held?: Held }[]
 }
 export type SnapshotMeta = { account: string; cards: RecipeCard[]; serverNow: number; until: number }

@@ -24,20 +24,27 @@ KINDS = {
     "rim": Kind(.16, .34, 3.2, .6, .35, .4, .3),
     "plate": Kind(.3, .05, 6., .62, .3, .45, .24),
     "pot": Kind(2.4, .36, 7., .86, .12, .7, .42, .8),
+    "clay": Kind(1.75, .2, 7., .86, .12, .7, .42, .8),
     "pan": Kind(1.9, .16, 9., .9, .1, .45, .4, .86),
+    "kadhai": Kind(1.8, .4, 3., .9, .08, .3, .36, .5),
+    "round": Kind(1.4, .5, 2.6, .9, .1, .35, .3, .5),
+    "cup": Kind(3., .4, 9., .8, .15, .35, .22, .76),
     "steamer": Kind(3.2, .2, 16., 1., .05, .7, .62, .995),
 }
 
 
-def section(kind, radius, food, lip=None):
-    """The inside and the outside of a vessel, and the height of the food's edge in it."""
+def section(kind, radius, food, lip=None, bank=None, plain=False):
+    """The inside and the outside of a vessel, and the height of the food's edge in it.
+
+    `bank` is how many centimetres of bare wall stand above the food, where a photograph from the side shows it.
+    """
     k = KINDS[kind]
     shore = radius * food
     lip = radius * lip if lip else radius - k.wall
     lip = max(lip, shore + .08)
     down = shore * k.depth
     level = down + k.wall + k.lift
-    high = level + max(.12, (lip - shore) * k.slope)
+    high = level + (bank or max(.12, (lip - shore) * k.slope))
     share = np.array((0, .3, .55, .74, .87, .95, 1.))
     inside = np.column_stack((share * shore, level - down * (1 - share ** k.curve)))
     wall = np.array(((.5, .42), (1., 1.)))
@@ -46,6 +53,11 @@ def section(kind, radius, food, lip=None):
     half = (radius - lip) / 2
     turn = np.linspace(0, np.pi, 8)[1:-1]
     crown = np.column_stack((lip + half - half * np.cos(turn), high + np.sin(turn) * min(half, .3)))
+    if plain:
+        # The edge goes on as the wall comes, without a crease that would draw a dark line round the plate.
+        share = np.linspace(0, 1, 8)[1:-1]
+        slope = (high - level) / (lip - shore)
+        crown = np.column_stack((lip + 2 * half * share, high + 2 * half * slope * (share - share ** 4)))
     if k.base:
         # A straight or gently rounded wall down to the table.
         share = np.linspace(.04, 1, 9)

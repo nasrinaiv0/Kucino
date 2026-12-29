@@ -41,7 +41,7 @@
     mask-image: linear-gradient(#000 60%, #0000);
   }
   .page:has(> .top)::after {
-    height: calc(var(--top) + var(--tap) + 44px);
+    height: calc(var(--top) + var(--corner) + 42px);
     background: var(--paper);
     -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), #0000);
     mask-image: linear-gradient(#000 calc(100% - 34px), #0000);
@@ -52,15 +52,27 @@
     opacity: 1;
   }
 
+  /* The round buttons in the corners of a page, the arrow, the person and the gear, have one size
+     and one height, and stand in line with the title and the cards. Going from page to page, one
+     takes the place of the other and nothing jumps. */
+  :root {
+    --corner: max(46px, var(--tap));
+    --corner-top: 8px;
+  }
+  :is(.top > .circle, .back, .gear) {
+    width: var(--corner);
+    height: var(--corner);
+  }
+
   /* The head: buttons in the corner, and the page's name once the large one has left. */
   .top {
     position: absolute;
-    inset: calc(8px + var(--top)) var(--edge) auto;
+    inset: calc(var(--corner-top) + var(--top)) var(--edge) auto;
     z-index: 3;
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-    height: var(--tap);
+    height: var(--corner);
     pointer-events: none;
   }
   .top > button {
@@ -178,6 +190,15 @@
     color: var(--muted);
     border-radius: 26px;
     position: relative;
+  }
+  /* Read aloud, and seen where the tabs have room for words (room.css). */
+  .tab-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   /* Behind the open tab: a quiet shade of the ink, as far from the glass on every side, so the
      two round ends share a centre. The accent stays in the mark. The kit draws its own, which

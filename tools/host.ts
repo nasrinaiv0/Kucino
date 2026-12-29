@@ -70,6 +70,8 @@ const CONTENT = [
 ]
 for (const path of CONTENT) await cp(`content/${path}`, `${API}/content/${path}`, { recursive: true })
 await cp('db/migrations', `${API}/db/migrations`, { recursive: true })
+// The owner console's page goes with the function, which serves it itself, with its own rules.
+await cp('build/owner', `${API}/build/owner`, { recursive: true })
 await copyFile('build/library/index.json', `${API}/build/library/index.json`)
 await writeFile(
   `${API}/.vc-config.json`,
@@ -91,6 +93,8 @@ await writeFile(
       version: 3,
       routes: [
         // A preview for the owner. Search engines should wait for the real opening.
+        // The owner console answers with stricter headers of its own (apps/api/owner/page.ts).
+        { src: '^/owner(?:/.*)?$', dest: '/api' },
         { src: '/.*', headers: { ...SECURITY_HEADERS, 'X-Robots-Tag': 'noindex, nofollow' }, continue: true },
         { src: '^/(?:|index\\.html|worker\\.js)$', headers: { 'Cache-Control': 'no-cache' }, continue: true },
         // The privacy policy, the terms, erasing and help, at the short addresses the stores are given.

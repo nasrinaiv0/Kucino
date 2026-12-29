@@ -3,6 +3,7 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Strict } from '../../../packages/domain/diet.ts'
 import type { Buying } from '../../../packages/domain/halal.ts'
 import { addressOf, picker } from './address.ts'
+import { picks } from './picks.ts'
 
 /** Every kind of dish Kucino sorts by. A kind is offered only once a recipe is shelved under it. */
 export const TYPES = [
@@ -59,8 +60,9 @@ export const within = (minutes: number | null | undefined) =>
 /** What a dish can be found under. `special` sits with the kinds of dish. */
 export function valuesOf(card: Pick<RecipeCard, 'id' | 'country'>, all = shelves): Found {
   const shelf = all[card.id]
+  const special = picks.ids.length ? picks.ids.includes(card.id) : !!shelf?.special
   return {
-    type: shelf ? [shelf.type, ...(shelf.special ? ['special'] : [])] : [],
+    type: shelf ? [shelf.type, ...(special ? ['special'] : [])] : [],
     country: [card.country],
     meal: shelf?.meals ?? [],
     main: shelf?.main ?? [],

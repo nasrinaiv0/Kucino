@@ -1,4 +1,5 @@
 /** The first three groups of the settings: what this person eats, how the app looks, and cooking. */
+
 import { ACCOUNT, theDoor } from '../account/door.ts'
 import { accountName, signInName } from '../account/names.ts'
 import type { Asked } from '../diet/ask.ts'
@@ -16,6 +17,7 @@ import {
   Wind,
 } from '../icons.ts'
 import { welcomeAgain } from '../intro/index.ts'
+import { partOn } from '../plans/state.ts'
 import {
   allergiesNow,
   countriesBrief,
@@ -201,7 +203,11 @@ function cooking() {
     },
     welcomeAgain,
   )
-  return group(t('Cooking', 'Pagluluto', 'In cucina'), [steam, voice, film])
+  return group(t('Cooking', 'Pagluluto', 'In cucina'), [
+    ...(partOn('steam') ? [steam] : []),
+    ...(partOn('voice') ? [voice] : []),
+    ...(partOn('intro') ? [film] : []),
+  ])
 }
 /** Only where people can sign in. */
 function account() {

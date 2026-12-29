@@ -1,6 +1,7 @@
 import type { Amount, Locale } from '../contracts/cooking.ts'
 import type { Draft, ServedDraft } from '../contracts/draft.ts'
 import type { Local } from '../contracts/recipe.ts'
+import { heldBy, named } from '../domain/allergen-lines.ts'
 import { stated, type Worked } from './health.ts'
 import { decimal, handy, written } from './kitchen.ts'
 import { shareOut } from './nutrition.ts'
@@ -47,7 +48,8 @@ export function serveDraft(
       lines: lines.map(({ food, how, amount, also }) => {
         const main = handled(scaled(amount).scaled, locale)
         const measurement = also ? `${main} (${handled(scaled(also).scaled, locale)})` : main
-        return { food: say(food), how: told(how) ?? '', measurement }
+        const held = heldBy([named(food.en)])
+        return { food: say(food), how: told(how) ?? '', measurement, held }
       }),
     })),
     steps: draft.steps.map(({ text, minutes }) => ({ text: say(text), minutes })),

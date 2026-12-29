@@ -1,98 +1,170 @@
-# Builds the phone apps when someone presses "Run workflow", and never by itself.
-# It keeps the files with the run. It does not send anything to a store.
-# Secrets, costs and limits: docs/engineering/native-recipes.md#build-workflow
+# Checks the phone apps without any key. It runs for a pull request that changes them, and from the
+# "Run workflow" button on any branch. It reads no secret, names no environment and sends nothing anywhere.
+# The two builds for the stores are iphone-testflight.yml and android-aab.yml.
+# How it all fits together: docs/engineering/app-builds.md
 name: Native build
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/native/**'
+      - 'tests/native/**'
+      - 'tools/app_release.py'
+      - 'tools/apple_signing.py'
+      - 'tools/mac_checks.py'
+      - 'codemagic.yaml'
+      - '.github/workflows/native-build.yml'
+      - '.github/workflows/iphone-testflight.yml'
+      - '.github/workflows/android-aab.yml'
+      - '.github/workflows/mac-retry.yml'
   workflow_dispatch:
     inputs:
       platform:
-        description: Which app. iOS uses a Mac, which costs far more per minute.
+        description: Which app to build unsigned, or pictures of the iPhone app on an iPhone, an iPad and an iPhone Duo.
         type: choice
-        options: [android, ios, both]
+        options: [android, ios, both, pictures]
         default: android
-      sign:
-        description: Sign with the owner's secrets. Without this nothing can be installed or uploaded.
-        type: boolean
-        default: false
+      build:
+        description: The number inside the unsigned apps. It matters to nobody, because no store ever sees them.
+        type: string
+        default: '1'
 
 permissions:
   contents: read
 
+# A newer commit replaces the checks of the old one, which frees its scarce Mac. Runs by hand are left alone.
 concurrency:
-  group: native-build-${{ github.ref }}
+  group: native-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  android:
-    name: Android AAB
-    if: inputs.platform != 'ios'
+  # Macs with Xcode 27 are scarce, so one is asked for only when the iPhone app has changed.
+  plan:
+    name: Is a Mac needed
+    if: github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read
+    outputs:
+      mac: ${{ steps.plan.outputs.mac }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - name: Build
+          fetch-depth: 0
+          filter: blob:none
+      - id: plan
+        run: python3 -B -m tools.mac_checks plan
         env:
-          ANDROID_BUILD: ${{ github.run_number }}
-        run: |
-          export PATH="$JAVA_HOME_21_X64/bin:$PATH"
-          python3 -B apps/native/android/bundle.py --tools "$RUNNER_TEMP/tools" --fetch \
-            --out artifacts/Kucino-unsigned.aab
-      - name: Sign
-        if: inputs.sign
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          sh apps/native/android/sign.sh artifacts/Kucino-unsigned.aab artifacts/Kucino-signed.aab
-          rm artifacts/Kucino-unsigned.aab
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: kucino-android-${{ inputs.sign && 'signed' || 'unsigned' }}
-          path: artifacts/*.aab
-          if-no-files-found: error
-          retention-days: 7
+          BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: ${{ inputs.platform }}
 
-  ios:
-    name: iOS archive
-    if: inputs.platform != 'android'
-    runs-on: macos-26
+  android:
+    name: Android AAB
+    if: >-
+      github.event.repository.private == false &&
+      (github.event_name == 'pull_request' || inputs.platform == 'android' || inputs.platform == 'both')
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - name: Build without signing
-        if: ${{ !inputs.sign }}
-        env:
-          IOS_BUILD: ${{ github.run_number }}
+      - name: Say which tools this machine has
         run: |
-          xcodebuild -version
-          sh apps/native/ios/archive.sh unsigned
-          mkdir -p artifacts
-          # iOS installs nothing unsigned, so this is an archive for inspection and not an IPA.
-          ditto -c -k --keepParent apps/native/ios/build/archive/Kucino.xcarchive \
-            artifacts/Kucino-unsigned.xcarchive.zip
-      - name: Build, sign and export the IPA
-        if: inputs.sign
-        env:
-          IOS_BUILD: ${{ github.run_number }}
-          IOS_ICLOUD: ${{ vars.IOS_ICLOUD }}
-          IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
-          IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
-          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
-          IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          python3 --version
+          swiftc --version
+          "$JAVA_HOME_21_X64/bin/java" -version
+      # Both apps: their rules, their forms, the store tools and these workflows.
+      - name: Check both apps and the store tools
         run: |
-          xcodebuild -version
-          sh apps/native/ios/archive.sh signed
-          mkdir -p artifacts
-          cp apps/native/ios/build/archive/export/*.ipa artifacts/Kucino-signed.ipa
+          python3 -B tests/native/check.py
+          python3 -B -m unittest discover -s tests/native/stores -t tests/native/stores
+      - name: Run the Android app on this machine
+        run: python3 -B tests/native/host/run.py --tools "$RUNNER_TEMP/tools" --fetch
+      - name: Build
+        env:
+          ANDROID_BUILD: ${{ inputs.build || '1' }}
+        run: |
+          python3 -B apps/native/android/bundle.py --tools "$RUNNER_TEMP/tools" --fetch \
+            --out artifacts/Kucino-unsigned.aab
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: kucino-ios-${{ inputs.sign && 'signed' || 'unsigned' }}
+          name: kucino-android-unsigned
+          path: artifacts/*.aab
+          if-no-files-found: error
+          retention-days: 7
+
+  # tools/mac_checks.py looks for this name among the checks of earlier commits.
+  ios:
+    name: iOS archive
+    needs: plan
+    if: github.event.repository.private == false && needs.plan.outputs.mac == 'true'
+    # The Mac and the Xcode the owner's other two apps build with. Apple takes uploads from Xcode 26 or later.
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      IOS_BUILD: ${{ inputs.build || '1' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check Xcode and the iOS SDK
+        run: |
+          xcodebuild -version
+          test "$(xcrun --sdk iphoneos --show-sdk-version)" = 27.2
+      - name: Build the app the way TestFlight gets it, without a key
+        run: sh apps/native/ios/archive.sh
+      - name: Practise signing with a certificate made up here
+        run: bash apps/native/ios/try-signing.sh apps/native/ios/build/archive/Kucino.xcarchive/Products/Applications/Kucino.app
+      # iOS installs nothing unsigned, so this is an archive for inspection and not an IPA.
+      - name: Pack the archive
+        run: |
+          mkdir -p artifacts
+          ditto -c -k --keepParent apps/native/ios/build/archive/Kucino.xcarchive \
+            artifacts/Kucino-unsigned.xcarchive.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kucino-ios-unsigned
           path: artifacts/*
+          if-no-files-found: error
+          retention-days: 7
+
+  # The app as it looks on Apple's simulators, with the live site in it. By hand only.
+  # Each device gets a Mac of its own: a second simulator on the same one can stall (seen in Vayad).
+  pictures:
+    name: Pictures (${{ matrix.device }})
+    if: inputs.platform == 'pictures' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad, Duo]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Photograph the app on the simulator
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: bash tests/native/pictures/take.sh "$DEVICE"
+      # Also when it failed: the picture of the fault is what is wanted then.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: kucino-pictures-${{ matrix.device }}
+          path: artifacts/pictures/${{ matrix.device }}
           if-no-files-found: error
           retention-days: 7

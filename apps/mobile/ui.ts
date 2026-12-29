@@ -121,14 +121,28 @@ function updateAppearance() {
 }
 systemDark.addEventListener('change', updateAppearance)
 export function applyTheme(theme?: Theme) {
-  const active = theme ?? stored(themeKey)
+  // Nothing chosen on this device: the look the owner set for everybody, which is "system" as built.
+  const active = theme ?? stored(themeKey) ?? ownerLook.theme
   document.documentElement.dataset.theme = active === 'light' || active === 'dark' ? active : 'system'
   updateAppearance()
   markSteam()
   if (theme) preference(themeKey, theme)
 }
 /** Moving vapour never stops by itself, so people need a way to stop it. */
-export const steamWanted = () => stored(steamKey) !== 'off'
+export const steamWanted = () => steamAllowed && stored(steamKey) !== 'off'
+let steamAllowed = true
+/** The owner can switch the vapour off for everybody (shell/parts.ts). */
+export function allowSteam(on: boolean) {
+  if (steamAllowed === on) return
+  steamAllowed = on
+  markSteam()
+  document.dispatchEvent(new Event('steam-changed'))
+}
+/** The look for somebody who has not chosen one. The owner's settings may say another (shell/parts.ts). */
+export const ownerLook: { palette: 'cozy' | 'mono' | 'olive'; theme: Theme } = {
+  palette: 'cozy',
+  theme: 'system',
+}
 /** The vapour of the cards is moved by the style sheet, which reads this. */
 const markSteam = () => document.documentElement.toggleAttribute('data-calm', !steamWanted())
 export function setSteam(on: boolean) {

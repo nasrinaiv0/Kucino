@@ -15,12 +15,15 @@ def run(tools, work, fetch):
     deps = tools / "host-deps"
     files = build.locked(HERE / "dependencies.lock")
     build.check_tools(tools, fetch)
+    build.check_tools(tools / "billing", fetch, build.locked(build.HERE / "billing.lock"))
     build.check_tools(deps, fetch, files)
     apk = build.assemble(tools, work)
     classes = work / "classes"
     framework = tools / "robo.jar"
     (work / "android-all-15-robolectric-14663667-2.jar").symlink_to(framework)
-    paths = [classes, framework]
+    # The billing library and what it needs, as build.assemble unpacked them.
+    paths = [classes, framework, *sorted((work / "libraries").glob("*/classes.jar")),
+             *sorted((tools / "billing").glob("*.jar"))]
     for name in files:
         archive = deps / name
         if archive.suffix == ".aar":
@@ -34,7 +37,7 @@ def run(tools, work, fetch):
     config = classes / "com/android/tools/test_config.properties"
     config.parent.mkdir(parents=True, exist_ok=True)
     config.write_text(
-        f"android_merged_manifest={build.HERE}/AndroidManifest.xml\n"
+        f"android_merged_manifest={work}/AndroidManifest.xml\n"
         f"android_merged_resources={build.HERE}/res\n"
         f"android_merged_assets={build.HERE.parent}/assets\n"
         f"android_resource_apk={apk}\n"
@@ -42,7 +45,7 @@ def run(tools, work, fetch):
     )
     build.run(*build.JAVA, "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none",
               "-Xlint:all,-classfile", "-Werror", "-cp", classpath, "-d", classes,
-              HERE / "RecipeActivityTest.java")
+              HERE / "RecipeActivityTest.java", *sorted((HERE / "extensions").rglob("*.java")))
     build.run(*build.JAVA, "-Xmx900m", "-Drobolectric.usePreinstrumentedJars=false",
               "-Drobolectric.offline=true", f"-Drobolectric.dependency.dir={work}",
               "-cp", classpath, "org.junit.runner.JUnitCore", "dev.kucino.recipes.demo.RecipeActivityTest")

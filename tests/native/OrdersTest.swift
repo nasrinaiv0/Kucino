@@ -1,3 +1,5 @@
+import Foundation
+
 @main
 struct OrdersTest {
     static func main() {
@@ -8,8 +10,9 @@ struct OrdersTest {
         precondition(ShellOrder("touch:done") == .touch(.done))
         precondition(ShellOrder("awake:on") == .awake(true))
         precondition(ShellOrder("awake:off") == .awake(false))
+        precondition(ShellOrder("room") == .room)
         let refused: [Any] = [
-            "awake", "awake:", "awake:yes", "awake:on:off",
+            "room:", "room:1", "rooms", "ROOM", "awake", "awake:", "awake:yes", "awake:on:off",
             "", ":", "touch", "touch:", "touch:buzz", "touch:tick:tick", "look:dark", "look:dim:#9e472a",
             "look:dark:9e472a", "look:dark:#9e47", "look:dark:#+e472a", "look:dark:#zzzzzz",
             "look:dark:#９９", "edges", " touch:tick", 7, ["touch": "tick"],
@@ -36,7 +39,8 @@ struct OrdersTest {
         precondition(total < 1_000_000)
         voice()
         heard()
-        print("iOS shell, iCloud and voice orders passed")
+        shop()
+        print("iOS shell, iCloud, voice and shop orders passed")
     }
 
     static func voice() {
@@ -75,5 +79,49 @@ struct OrdersTest {
         let long = Heard.phrase(String(repeating: "word ", count: 60) + "continue")
         precondition(long!.count <= 80 && long!.hasSuffix(" continue"))
         precondition(Heard.phrase(String(repeating: "a", count: 81)) == nil)
+    }
+
+    static func shop() {
+        let ana = "11111111-1111-4111-8111-111111111111"
+        precondition(ShopOrder(["do": "plans"]) == .plans)
+        precondition(ShopOrder(["do": "restore"]) == .restore)
+        precondition(ShopOrder(["do": "manage"]) == .manage)
+        precondition(ShopOrder(["do": "finish", "id": "2000000000000077"]) == .finish(2_000_000_000_000_077))
+        let buy: [String: Any] = ["do": "buy", "plan": "yearly", "person": ana]
+        precondition(ShopOrder(buy) == .buy(.yearly, person: UUID(uuidString: ana)!))
+        precondition(ShopOrder(buy.merging(["person": ana.uppercased()]) { $1 }) != nil)
+        let wrong: [(String, Any)] = [
+            ("plan", "weekly"), ("plan", 1), ("person", "ana"), ("person", ana + "0"), ("person", String(ana.dropLast())),
+            ("person", ana.replacingOccurrences(of: "-", with: " ")), ("person", ana.replacingOccurrences(of: "1", with: "１")),
+            ("person", 7), ("do", "sell"), ("price", "0")
+        ]
+        for (key, value) in wrong { precondition(ShopOrder(buy.merging([key: value]) { $1 }) == nil, "\(key) \(value)") }
+        for key in buy.keys where key != "do" { precondition(ShopOrder(buy.filter { $0.key != key }) == nil, key) }
+        let refused: [Any] = [
+            "plans", [:] as [String: Any], ["do": "plans", "more": 1] as [String: Any], ["do": "finish"],
+            ["do": "finish", "id": 77] as [String: Any], ["do": "finish", "id": ""], ["do": "finish", "id": "-1"],
+            ["do": "finish", "id": "+1"], ["do": "finish", "id": "1e3"], ["do": "finish", "id": " 1"],
+            ["do": "finish", "id": "99999999999999999999"], ["do": "finish", "id": "184467440737095516150"],
+            ["do": "manage", "url": "https://example.org"], ["do": "restore", "person": ana]
+        ]
+        for body in refused { precondition(ShopOrder(body) == nil, "\(body)") }
+        // The names of the two products are fixed here and nowhere else in the app.
+        precondition(ShopOrder.Plan.allCases.map(\.product) == [
+            "com.nasrinai.kucino.premium.monthly", "com.nasrinai.kucino.premium.yearly"
+        ])
+        precondition(ShopOrder.Plan(product: "com.nasrinai.kucino.premium.yearly") == .yearly)
+        precondition(ShopOrder.Plan(product: "com.nasrinai.kucino.premium.weekly") == nil)
+        precondition(ShopNews.period(months: 1) == "month" && ShopNews.period(months: 12) == "year")
+        precondition(ShopNews.period(months: 0) == nil && ShopNews.period(months: 6) == nil)
+        func json(_ news: ShopNews) -> String {
+            let data = try! JSONSerialization.data(withJSONObject: news.detail, options: [.sortedKeys])
+            return String(decoding: data, as: UTF8.self)
+        }
+        precondition(json(.waiting) == #"{"waiting":true}"# && json(.cancelled) == #"{"cancelled":true}"#)
+        precondition(json(.failed(.nothing)) == #"{"failed":"nothing"}"#)
+        precondition(json(.bought(proof: "a.b.c")) == #"{"bought":{"proof":"a.b.c","store":"apple"}}"#)
+        // An invented price text, as the store would hand one over.
+        let offer = ShopNews.Offer(plan: .monthly, price: "¤ 1.23", period: "month", title: "Made-up")
+        precondition(json(.plans([offer])) == #"{"plans":[{"period":"month","plan":"monthly","price":"¤ 1.23","title":"Made-up"}]}"#)
     }
 }

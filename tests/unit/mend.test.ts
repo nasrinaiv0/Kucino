@@ -30,3 +30,17 @@ test('one that keeps its size stays as the forge left it', () => {
   assert.equal(mend(fold, fold, values), 0)
   assert.deepEqual(values, cloth())
 })
+
+test('a thin leaf whose two sides cancel out keeps the directions it had', () => {
+  const values = cloth()
+  mend(fold, Uint32Array.of(0, 1, 4, 0, 4, 1), values)
+  assert.deepEqual([...(values.get('NORMAL') ?? [])].slice(12, 15), [0, -1, 0])
+  assert.deepEqual([...(values.get('TANGENT') ?? [])].slice(16, 19), [-1, 0, 0])
+})
+
+test('a corner where the picture runs nowhere keeps a direction of full length', () => {
+  const values = cloth()
+  values.set('TEXCOORD_0', new Float32Array(14))
+  mend(fold, Uint32Array.of(0, 1, 4, 1, 2, 4), values)
+  assert.equal(Math.hypot(...[...(values.get('TANGENT') ?? [])].slice(16, 19)), 1)
+})

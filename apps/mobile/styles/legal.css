@@ -43,6 +43,13 @@
     padding-top: calc(var(--top) + 6px);
     margin-inline: max(var(--edge), (100% - var(--column)) / 2);
   }
+  /* Beside the settings the list is the way back, and marks what is open (settings/desk.ts). */
+  .desk-detail.reading {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .desk-detail > .reading-top {
+    display: none;
+  }
   .reading-back {
     display: inline-flex;
     align-items: center;

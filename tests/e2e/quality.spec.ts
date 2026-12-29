@@ -40,11 +40,18 @@ test('responsive layouts keep settled objects, labels, controls and the article 
       },
       [scale * 100, scale > 1] as const,
     )
-    // A phone on its side has the dish beside its recipe, as tall as the screen.
-    const share = height <= 500 && width >= 560 ? 1 : 0.3
+    // A phone on its side has the dish beside its recipe, as tall as the screen. An upright tablet
+    // gives it two fifths. How it shares its side with a row of pictures is in wide.spec.ts.
+    const beside = width >= 840 && height > 500
+    const share = beside || (height <= 500 && width >= 560) ? 1 : width >= 600 ? 0.4 : 0.3
     await expect
       // The top inset pads the app; the floating dock absorbs the bottom one.
-      .poll(async () => Math.abs((await root.boundingBox())?.height ?? 0) - share * (height - 12))
+      .poll(async () => {
+        const dish = (await root.boundingBox())?.height ?? 0
+        // With two panes the row of pictures stands under the dish and has the rest of its side.
+        const row = beside ? ((await page.locator('.photos').boundingBox())?.height ?? 0) : 0
+        return dish + row - share * (height - 12)
+      })
       .toBeCloseTo(0, 0)
     await expect.poll(async () => (await frame(page)).frames).toBeGreaterThan(old)
     const state = await settled(page)
@@ -158,8 +165,8 @@ test('zoom input, double tap, interruption, pause and loss of graphics context',
     await expect(root).toHaveAttribute('data-zoom', '1.12')
   }
   await expect(root).toHaveAttribute('data-state', 'ASSEMBLED')
-  await page.touchscreen.tap(195, 115)
-  await page.touchscreen.tap(195, 115)
+  // Sent in one go: a slow computer would leave more time between them than a finger does.
+  await Promise.all([page.touchscreen.tap(195, 115), page.touchscreen.tap(195, 115)])
   await expect(root).toHaveAttribute('data-zoom', '1')
   await expect(root).toHaveAttribute('data-state', 'ASSEMBLED')
   // Capture a real intermediate frame and reverse before it can settle.

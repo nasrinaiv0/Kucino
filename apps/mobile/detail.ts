@@ -6,7 +6,9 @@ import { alsoCookedBy } from './chefs/mark.ts'
 import type { Kitchen } from './data.ts'
 import { warned } from './diet/sign.ts'
 import { allergyNotice } from './facts/allergy.ts'
+import { heldBy, markHeld } from './facts/held.ts'
 import { nutritionFacts } from './facts/nutrition.ts'
+import { beside } from './gallery/beside.ts'
 import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
 import { halalMark } from './halal/about.ts'
@@ -28,6 +30,7 @@ import {
 } from './icons.ts'
 import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
+import { partOn } from './plans/state.ts'
 import { portionRange, readPortions } from './portions.ts'
 import { glass } from './shell/material.ts'
 import { meLink } from './shell/me.ts'
@@ -217,6 +220,7 @@ export class Detail {
   #actions: Actions
   #checked = new Set<string>()
   #unsubscribe: () => void
+  #unseat: () => void
   #disposed = false
   #hold = false
   #selected = -1
@@ -285,13 +289,14 @@ export class Detail {
     const method = el(
       'div',
       'column method',
-      videoSection(videosFor(data.recipe.id), card.preview?.url),
+      videoSection(partOn('videos') ? videosFor(data.recipe.id) : [], card.preview?.url),
       this.#prep(),
       this.#steps(),
     )
     const notes = el('div', 'notes', warnings(data.recipe), provenance(data.recipe))
     this.#sections = [pantry, method, notes]
     this.#sectionNav()
+    const photos = photoStrip(photosFor(data.recipe.id), local(data.recipe.title))
     const content = el(
       'div',
       'content enter',
@@ -299,7 +304,7 @@ export class Detail {
       this.#tip,
       this.#heading(),
       card.facts && allergyNotice(card.facts.allergens, warned(card, null)),
-      photoStrip(photosFor(data.recipe.id), local(data.recipe.title)),
+      photos,
       this.#nav,
       el('div', 'columns', pantry, method),
       notes,
@@ -324,6 +329,7 @@ export class Detail {
     )
     dock.setAttribute('aria-label', t('Recipe actions', 'Mga aksiyon', 'Azioni'))
     this.root.append(this.#viewer.root, this.#scroll, dock)
+    this.#unseat = beside(photos, this.#viewer.root)
     this.#unsubscribe = kitchen.listen(() => this.refresh())
     this.refresh()
   }
@@ -508,6 +514,7 @@ export class Detail {
         el('strong', 'name', line.label),
         el('span', 'hint', optional(line.optional, local(line.prep))),
       )
+      markHeld(row, select, heldBy(this.#card, line.ingredientId))
       row.dataset.line = line.id
       const checked = this.#checked.has(line.id)
       row.classList.toggle('checked', checked)
@@ -684,6 +691,7 @@ export class Detail {
     cancelAnimationFrame(this.#frame)
     this.#disposed = true
     this.#unsubscribe()
+    this.#unseat()
     this.#viewer.dispose()
     this.root.remove()
   }

@@ -5,7 +5,10 @@ import { readyBell, ring } from './cooking/bell.ts'
 import { duration, timerTools, timeUp } from './cooking/timer.ts'
 import type { Kitchen } from './data.ts'
 import { list, optional, warnings } from './detail.ts'
+import { heldBy, markHeld } from './facts/held.ts'
+import { photosFor } from './gallery/photos.ts'
 import { ArrowLeft, ArrowRight, Check, Pause, Play, ShieldCheck, Undo, X } from './icons.ts'
+import { partOn } from './plans/state.ts'
 import { awake } from './shell/awake.ts'
 import {
   action,
@@ -43,7 +46,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     alive = true,
     clock = 0
   // Reading aloud, and in the phone apps the spoken commands. Its pause is not a cooking pause.
-  const spoken = cookVoice()
+  const spoken = partOn('voice') ? cookVoice() : null
   let onStep = false
   // Whether a step is on the screen, rather than what comes before the first or after the last.
   let cooking = false
@@ -258,20 +261,28 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       if (!line) continue
       const note = optional(line.optional, local(line.prep))
       const image = card?.thumbnails[at]
-      items.append(
-        el(
-          'li',
-          '',
-          image ? picture(image.url) : null,
-          el('span', 'name', line.label),
-          ' ',
-          el('b', '', line.measurement),
-          ' ',
-          notes && note ? el('small', '', note) : null,
-        ),
+      const item = el(
+        'li',
+        '',
+        image ? picture(image.url) : null,
+        el('span', 'name', line.label),
+        ' ',
+        el('b', '', line.measurement),
+        ' ',
+        notes && note ? el('small', '', note) : null,
       )
+      markHeld(item, item, heldBy(card, line.ingredientId))
+      items.append(item)
     }
     return items
+  }
+  /** Where the pictures have a side of their own (styles/cooking.css) no step leaves it empty. */
+  function goal() {
+    const src = photosFor(recipe.id)[0]?.src ?? card?.preview?.url
+    if (!src) return []
+    const image = picture(src)
+    image.loading = 'lazy'
+    return [el('div', 'step-dish', image)]
   }
   function step() {
     if (!session || !alive) return
@@ -377,7 +388,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
         // What goes in is seen before anything is read.
         ...(items.children.length
           ? [items, el('p', 'quiet', t('Total amounts', 'Kabuuang dami', 'Dosi totali'))]
-          : []),
+          : goal()),
       ),
       el('div', 'half', prep, current.critical && safety, tools, timer.row, timers, spoken?.note),
       el('div', 'step-actions', previous, advance),

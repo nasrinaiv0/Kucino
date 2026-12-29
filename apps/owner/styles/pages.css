@@ -1,0 +1,252 @@
+/* People, settings and history. */
+.finder .search {
+  margin-bottom: 12px;
+}
+.finder .list {
+  margin-inline: -12px;
+}
+.person {
+  min-height: 64px;
+}
+.plan-word {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.plan-word[data-premium] {
+  color: var(--sub);
+  font-weight: 700;
+}
+.beside {
+  display: none;
+}
+.people[data-open] > .beside {
+  display: block;
+}
+.people[data-open] > .finder {
+  display: none;
+}
+/* The person's address is what is read on a phone. The page keeps its name for a screen reader. */
+.people[data-open] > h1 {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap);
+  margin-inline-start: -6px;
+  padding-inline-end: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.beside > .bones {
+  margin-top: 16px;
+}
+.person-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-inline-end: -8px;
+}
+.person-head h2 {
+  padding-block: 4px 16px;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+.plan {
+  display: grid;
+  gap: 4px;
+  padding: 20px;
+  border-radius: var(--large);
+  background: var(--soft);
+}
+.plan-name {
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.plan .main {
+  margin-top: 16px;
+}
+.facts {
+  display: grid;
+  padding: 12px 20px;
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  font-weight: 600;
+  text-align: end;
+}
+.settings,
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 32px;
+}
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.group > h2 + .about {
+  margin-top: -8px;
+}
+.limit {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.limit .row-name {
+  flex-basis: 96px;
+}
+.limit .stepper {
+  margin-inline-start: auto;
+}
+.day {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.day .field-name {
+  grid-column: 1 / -1;
+}
+.day .field {
+  grid-column: 1;
+}
+.day .round {
+  align-self: center;
+}
+.day .field:has(+ .round[hidden]) {
+  grid-column: 1 / -1;
+}
+.preview {
+  margin-top: -12px;
+  padding: 14px 16px;
+  border-radius: var(--medium);
+  background: var(--chosen);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.preview[data-none] {
+  background: none;
+  padding: 0;
+  color: var(--muted);
+  font-weight: 450;
+}
+.chosen,
+.found {
+  display: grid;
+  gap: 4px;
+}
+.chosen {
+  padding: 12px 0 4px;
+  border-radius: var(--large);
+  background: var(--soft);
+}
+.chosen .row {
+  gap: 0;
+  padding: 4px 4px 4px 12px;
+}
+.place {
+  width: 28px;
+  color: var(--muted);
+  font-weight: 650;
+}
+.found .list {
+  margin-inline: -12px;
+}
+.found h3 {
+  padding: 0;
+}
+.found .row {
+  min-height: 48px;
+}
+.found .row[aria-pressed="true"] > svg {
+  color: var(--sub);
+}
+.found > .soft {
+  justify-self: center;
+}
+.tall .search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--sheet);
+}
+.tall .sheet-body {
+  padding-top: 0;
+}
+.log {
+  display: grid;
+  gap: 4px;
+}
+.log li {
+  display: grid;
+  gap: 0;
+  padding-block: 8px;
+}
+.log li > span {
+  font-weight: 600;
+}
+.log time {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+@media (min-width: 640px) {
+  .log li {
+    grid-template-columns: 132px minmax(0, 1fr);
+    align-items: baseline;
+  }
+  .log time {
+    font-size: 0.9375rem;
+  }
+}
+@media (min-width: 768px) {
+  /* The list, and the person beside it. */
+  .people,
+  .people[data-open] {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    column-gap: clamp(32px, 4vw, 48px);
+  }
+  .people > h1,
+  .people[data-open] > h1 {
+    position: static;
+    grid-column: 1 / -1;
+    clip-path: none;
+  }
+  .people[data-open] > .finder,
+  .beside {
+    display: block;
+  }
+  .beside {
+    position: sticky;
+    top: 24px;
+  }
+  .back {
+    display: none;
+  }
+  .person[aria-current] {
+    background: var(--chosen);
+  }
+  :is(.plan, .pad) .main {
+    justify-self: start;
+  }
+  .settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+  .settings > :is(.bones, .empty, .fixed) {
+    grid-column: 1 / -1;
+  }
+}

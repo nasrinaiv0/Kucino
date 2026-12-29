@@ -20,21 +20,38 @@ export function readDoor(kept: unknown): Door {
   const accounts = Reflect.get(kept, 'accounts') === true
   const person: unknown = Reflect.get(kept, 'person')
   const email: unknown = typeof person === 'object' && person !== null ? Reflect.get(person, 'email') : null
-  if (!accounts || typeof email !== 'string') return { ...closed(), accounts }
-  return { ...closed(), accounts, person: { email } }
+  const id: unknown = typeof person === 'object' && person !== null ? Reflect.get(person, 'id') : null
+  if (!accounts || typeof email !== 'string' || typeof id !== 'string') return { ...closed(), accounts }
+  return { ...closed(), accounts, person: { id, email } }
 }
-/** Held to the limits: signing in is offered here, and this person has not. */
-export const limited = () => door.accounts && !door.person
-export const heartsFull = (saved: number) => limited() && saved >= door.guest.saved
-/** Whether more days would be planned than are kept without signing in. Days that were there before stay. */
-export const daysFull = (before: Dated, after: Dated) =>
-  limited() &&
-  Object.keys(after).length > door.guest.plannedDays &&
-  Object.keys(after).some((day) => !before[day])
+/**
+ * What this person may keep at most, or nothing where there is no limit. The numbers are the
+ * owner's settings and the rule is the one the server holds to as well (plans/state.ts); this
+ * file only asks. Set by the kitchen, so that the door does not have to know about plans.
+ */
+export type Limits = { hearts: number | null; days: number | null } | null
+let limits: () => Limits = () =>
+  door.accounts && !door.person ? { hearts: GUEST.saved, days: GUEST.plannedDays } : null
+export function setLimits(now: () => Limits) {
+  limits = now
+}
+export const theLimits = () => limits()
+/** Held to a limit at all. */
+export const limited = () => limits() !== null
+export function heartsFull(saved: number) {
+  const most = limits()?.hearts ?? null
+  return most !== null && saved >= most
+}
+/** Whether more days would be planned than are kept without a plan. Days that were there before stay. */
+export function daysFull(before: Dated, after: Dated) {
+  const most = limits()?.days ?? null
+  return most !== null && Object.keys(after).length > most && Object.keys(after).some((day) => !before[day])
+}
 /** The days that may be kept of a new week: what was planned already, then the earliest. */
 export function firstDays(before: Dated, after: Dated): Dated {
   const days = Object.keys(after).sort((a, b) => Number(!before[a]) - Number(!before[b]) || (a < b ? -1 : 1))
-  const room = Math.max(door.guest.plannedDays, days.filter((day) => before[day]).length)
+  const most = limits()?.days ?? days.length
+  const room = Math.max(most, days.filter((day) => before[day]).length)
   const kept = new Set(days.slice(0, room))
   return Object.fromEntries(Object.entries(after).filter(([day]) => kept.has(day)))
 }

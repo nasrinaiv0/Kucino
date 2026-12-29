@@ -22,9 +22,14 @@
         android:localeConfig="@xml/locales"
         android:networkSecurityConfig="@xml/network_security"
         android:supportsRtl="true">
+        <!-- The phone maker's own library, which knows where the screen bends (Fold.java). Phones
+             without a bend may lack it. -->
+        <uses-library android:name="androidx.window.extensions" android:required="false" />
+        <!-- Folding moves the app to a screen of another size, density and colour range. Nothing in this
+             list starts the app again, so a step, a timer or a voice is never lost. -->
         <activity
             android:name=".RecipeActivity"
-            android:configChanges="screenSize|smallestScreenSize|orientation|keyboardHidden|screenLayout"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|density|colorMode|keyboard|keyboardHidden|navigation"
             android:windowSoftInputMode="adjustResize"
             android:exported="true">
             <intent-filter>

@@ -2,6 +2,105 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
+Newest first from here on: the entries below the first group are in the order they were written.
+
+## 29 December, Explore's head, the last corrections (Claude)
+
+- **Filters stays on its glass.** A general animation of buttons also moved this one, so it slid in when Explore
+  opened and would have lagged behind its glass in a scroll. A test compares it with the row in every picture.
+- **A phone on its side** shows the name, the search and the two buttons in one row, as a tablet does.
+- **A chosen ingredient** comes back into sight after the phone is turned or the letters grow.
+- The 3D workshop keeps the outlines a dish uses, so a build comes out the same on another computer.
+
+Tests: Explore's head, small glass, phone gestures and the four files that failed on GitHub, here; all on GitHub.
+
+## 29 December, Filters and Me flow into one pill, and the iPhone app opens (Claude)
+
+The owner: "I want filters and Me button will combine like a liquid then becomes two buttons when scrolling. Me is at the right side."
+
+- **Explore's head:** at the top of the page Me and Filters are two drops of glass. As the search comes up to them they reach for each other, a neck forms, and they are one pill of two buttons, Me on the right. It follows the finger and turns back anywhere. With less motion it simply changes over. Where Me stands with the tabs (a Duo's side strip, an upright rail) nothing flows, and each keeps its own glass.
+- **How:** `explore/drops.ts` holds the sums for the outline, `explore/flow.ts` moves and cuts, `styles/flow.css` draws. Only transforms and a clip are changed while scrolling. In the iPhone app these three surfaces are now drawn by the page and not by Apple's glass, because that cannot flow between two buttons of a page.
+- **The iPhone app could not open** in Apple's simulator: WebKit refused to keep the key of the encrypted copy for offline, and the page gave up. It now goes on without that copy. A locked phone can refuse in the same way, so what could not be saved is held and saved with the next change. Nothing is ever stored unsealed.
+- **Cooking on a wide screen:** ingredients that hold an allergen have their reddish tile there too.
+
+Tests: `drops.test.ts` and `flow.spec.ts` (new), two in `offline.spec.ts`; `settings.spec.ts` and `apart.spec.ts` follow the new head.
+
+## 29 December, the owner's pictures of 58 dishes (Claude)
+
+- **In the app:** 240 pictures. Forty-six dishes that had only their ingredients now show the finished dish from above, close, cooking and on the table. The recipes of the kitchen (adobo, kare-kare, sinigang, pancit, tinola, aglio e olio, lemon gelato, pear compote) have all five, and halo-halo has its first. Nothing on the menu waits for a picture any more; tacos al pastor alone has four.
+- **Sinigang shows the meat that was chosen:** beef, chicken and lamb each have five pictures of their own.
+- **Adobo and kare-kare** no longer have a picture of pork kept back: the new ones show chicken and oxtail.
+- Dishes of `content/recipes` that the library has no number for have one that begins with k.
+- **Home still opens on halo-halo.** It used to because that was the only recipe with a photograph.
+- **Gone with this:** a recipe with a photograph shows it on its card in place of the 3D still, so no card has steam any more. The dish in 3D on the recipe page is as it was, with its steam.
+- Every picture was looked at beside its recipe. No pork on a dish marked halal, no meat on a vegetarian one. What differs is in the review request, section 62; the allergen facts follow the recipe.
+- `content/menu` grew by 62 MB to 490.
+- Tests: `tests/unit/menu.test.ts`, `tests/e2e/air.spec.ts`, `tests/e2e/experience.spec.ts`. The browser tests were changed and not run here.
+
+## 29 December, every check on GitHub (Claude)
+
+- **Every change that is proposed for main is now checked on GitHub** (`.github/workflows/checks.yml`): types, style, unit tests, the build, and every browser test in eight parts. No secret, nothing is published, and it does not start in a private repository, so it costs nothing.
+- **Tests that had fallen behind the app were put right:** Explore's person button makes room for the search, the settings stand beside their list from 1200 points, and dish cards say which allergens an ingredient holds.
+
+## 29 December, a workshop for dishes in 3D that anybody can run (Claude)
+
+The owner, 29 December: "remember codex will only help to create 3Ds", "make codex starts in north america", and a second Codex for the vegetarian menu. For that everything needed to build a dish now lies in the repository, in [`tools/dish3d`](../../tools/dish3d/METHOD.md).
+
+- **Three commands.** `setup.sh` prepares Blender as a Python package, the two measuring models (checked by SHA-256) and the C++ forge. `make.sh <dish>` goes from the photograph to a sheet of nine pictures. `pack.sh <dish>` makes the app's files and checks them. Everything on the way lies in `.cache/dish3d`.
+- **From nothing.** A dish that was never measured gets its rim, its outlines and a first draft by itself. Where the photograph cuts a plate off, the rim goes on outside as a whole plate.
+- **The photographs of the menu.** The tools read `content/menu` in place of a library outside the repository. Of 283 older measurements 16 vegetarian ones were made on another picture; they were left out, and those dishes are measured again.
+- **Dishes in whole pieces.** The newer Blender builder and forge came over with 41 dishes that were begun. They are starts and not finished dishes; nothing in the app changed.
+- **Three lists.** `queue-codex.txt` (North America, then Europe), `queue-codex-vegetarian.txt` (169 dishes) and `queue-claude.txt` (40 to build anew, and the rest). A unit test makes sure that no dish is in two. 44 dishes have only a picture of their ingredients and wait for one from above.
+- **No shared files.** Builders write only files with the name of their dish. `join.sh` puts packed dishes into the app and writes `plates.json`.
+- **Tried out.** Three dishes were built again and look as before; haupia went from nothing to packed, joined and taken back; rosti, an AVIF photograph, went from nothing to a draft. Each plan keeps the outlines its pieces use, because the measuring model does not find every part on every computer.
+- The forge is compiled once for each state of its source, so two dishes can be finished at the same time.
+
+Tests: `dish3d.test.ts` (new), `plates`, `slim`, `forge`, `gloss`, `retouch`, `wares`.
+
+## 29 December, the phone apps build in GitHub as Vayad does (Claude)
+
+The owner: "use the actions in github scan how vayad did that".
+
+- **Two store builds.** *iPhone app to TestFlight* and *Android app (AAB)* run only when somebody presses the button on `main`, because each signature and upload needs the owner’s own yes. The first job asks Apple, or opens the upload key, before a Mac is taken. Without keys the run names what is missing. Nothing goes to App Review or Google Play.
+- **The same secrets as Vayad**, in the environment `app-stores`. The older set (`IOS_CERTIFICATE_BASE64`, `ANDROID_KEYSTORE_BASE64` and so on) is no longer read. No certificate is ever revoked, and only Kucino's own profile is replaced.
+- **Native build** needs no key any more. It checks pull requests that change the apps, and asks for a Mac only when the iPhone app changed. By hand it also takes pictures of the app on an iPhone, an iPad and an iPhone Duo.
+- **Mac retry** asks again when GitHub had no Mac, and never repeats what ran and failed.
+- Build numbers rise by themselves. The steps for the owner are in [app-builds.md](app-builds.md).
+- Not tried: nothing was signed or uploaded, and Apple was never asked. For Codex: section 61 of [the review request](review-request.md).
+
+## 29 December, the food has a side of its own on wide screens (Claude)
+
+- **Recipes** (`styles/beside.css`, `gallery/beside.ts`): with two panes the dish and its pictures stay large on the first side, and the words, ingredients and steps scroll beside them. The same on a menu dish and a chef's page. "Start cooking" has a row of its own from 600 px and on a closed iPhone Duo, so it covers neither words nor food. On an upright iPad a chef's portrait leads the page, because a face does not fit half of it.
+- **Home** (`styles/wide.css`): the deck is as large as the window allows, the menu tables stand side by side, and the chefs are in one row. **Explore, the menus and the chefs** have three to twelve columns, the search and the filter share one row with the name, and a last row is filled where the number of cards allows it.
+- **Cooking** (`styles/cooking.css`): what goes in is on one side as large pictures; the words, the timers and the buttons are on the other, and only the words scroll. A step that needs nothing shows the dish.
+- **Half open:** like a laptop, the food is above the bend and the words and buttons are below it; like a book, nothing lies on the bend. On an iPhone Duo the way back stands in the strip under the camera.
+- Phones under 600 px and a phone on its side keep their layout.
+- Not looked at on a real iPad, foldable or iPhone Duo; the bend was told to the page by the test.
+- Tests: `tests/e2e/wide.spec.ts`.
+
+
+## 29 December, corner buttons in one place (Claude)
+
+The owner, with a screen recording of Explore, "Me" and Settings: "the settings and the me icon is not aligned".
+
+- **One place and one size.** The person on Explore stood 4 px higher, 6 px further in and 2 px smaller than the gear on "Me", so it jumped when one page followed the other. The person, the gear, the filter and the round arrow now share `--corner` and `--corner-top` (`styles/bars.css`), and stand in line with the title and the cards.
+- **The arrow stays below the clock.** With a notch the arrow of "Me", Settings and the menus did not count the status bar and would have lain under the clock in the installed app.
+- **Names of allergens on one line.** They lie at the foot of every tile, so in one row they stand side by side ("make it fixed placement at the bottom to align them together").
+- **A tab that did not open.** The words on an allergen tile were called `held`, as is the bar of tabs while a finger is on it, and took its layout: a tap on "AI Plan" could open Chefs. Never published; the words have a name of their own.
+
+Tests: `corner.spec.ts` (new, phone and tablet with a notch), `desk.spec.ts`, `facts.spec.ts`, `apart.spec.ts`.
+
+## 29 December, a layout for every screen, and a reddish tile on allergens (Claude)
+
+- Owner, 29 December: different layouts for tablet, iPad, foldable phone and iPhone Duo; nothing overlaps; use the whole screen; the chat in two columns with the presentation at the left; settings organised; a mark on an ingredient that contains an allergen, first as a red border, then as a reddish background instead.
+- **Where the tabs stand** (`apps/mobile/shell/shape.ts`, `room.ts`, `styles/room.css`): at the foot of a phone, named at the top of an iPad, as a rail beside the page on Android tablets, opened foldables, desks and a phone on its side, and on the camera's side of an iPhone Duo. The page decides by its window; the phone app may say more (`room:<bars>:<clear>:<fold>`).
+- **Two panes** from 840 px (`styles/desk.css`). Chat: the dish in 3D, the plan and the week at the first side, the talk at the other (`plan/window.ts`, `plan/live.ts`; one dish is drawn at a time). Settings: the list stays, and what is opened stands beside it, also the legal pages and the help (`settings/desk.ts`). Planner: all seven days on the screen.
+- **The chat is fetched when it is opened** and kept for offline use, which takes it out of the code before the app opens.
+- **Nothing floats over anything else.** Explore's search row is the head once the large name has left, and a page fades out before it reaches what floats. `tests/e2e/apart.spec.ts` measures it on 15 pages in 8 sizes.
+- **Reddish tile** (`apps/mobile/facts/held.ts`, `packages/domain/allergen-lines.ts`): every ingredient with an allergen stands on one, with the allergen in words. Whoever named allergies sees only those, and on yellow what may be in it. The rules read the ingredient's name and need a food expert (review request, section 60). They found one fact the dishes lacked: chestnuts in matcha anmitsu.
+- Not looked at on a real iPad, foldable or iPhone Duo.
+- Tests: `tests/e2e/{apart,desk,facts}.spec.ts`, `tests/unit/{shape,allergens}.test.ts`.
+
 ## 29 December, two faults seen on an iPhone (Claude)
 
 - **A glowing box around "Get ready"** and other headings. A heading takes the focus so that a screen reader begins there; Safari then drew the mark that belongs to buttons. Now nothing that cannot be pressed is marked. Buttons and fields keep theirs.
@@ -9,9 +108,74 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - Seen in Chromium only, not yet on the phone.
 - Tests: `tests/e2e/focus.spec.ts`, `tests/e2e/apart.spec.ts` (15 pages in 8 sizes at 5 places each).
 
-## 29 December, signing in without a guest or an admin (Claude)
+## 29 December, the apps tell the page where the tabs, the camera and the bend are (Claude)
 
-Newest first from here on: the entries below this one are in the order they were written.
+- **iPhone Duo** (`Room.swift`, `RoomWord.swift`): the app tells the page at which side iOS stands its bars, how far the camera and the clock reach down there, and where the screen bends while it is half open. It says so again on every change. Older iPhones and iPads answer that there is nothing to tell, and the page goes by the shape of its window.
+- **Android foldables** (`Fold.java`): the bend comes from the library the phone's maker puts on the phone, without adding one to the app. Folding, a keyboard or another screen no longer starts the page again. A phone on its side has no black strip beside its camera before Android 15.
+- **Xcode 27.0 cannot build the app any more;** 26 can, without the Duo part, and 27.1 and later can with it. Both pipelines name 27.2.
+- **Checked on Linux only:** `tests/native/check.py` 31 of 31, the Android host tests 18 of 18, the store APK assembled. The Swift was checked against stand-ins and not by Xcode, and no device ran either app. Codex has to review it: [review request 59](review-request.md), with what is not verified and what to look at.
+
+## 29 December, more dishes in 3D (Claude)
+
+- **Peking duck,** built piece by piece from the owner's picture: the ring of slices with skin and meat, the scored breast on its band of meat, the plate. The C++ forge was the last step. 80,003 triangles in full, 1.4 MB; 0.9 MB for lighter phones.
+- **Checked beside its photograph** by a separate reviewer: 8 of 10, not a wide pass. Still weak: the skin on the slices is darker than the photograph from behind, and the meat side of the breast is too even. **Inferred:** the height of the breast, its sides and back, and the meat under it. The sauces, the pancakes and the table are not part of the model.
+- **The packer** (`tools/slim.ts`, `tools/mend.ts`): a dish of many small pieces that has more triangles than a phone should turn is thinned further, only as far as it must be, and refused beyond three tenths of a millimetre. A thin leaf whose two sides cancel out, or a corner where the picture runs nowhere, keeps the direction it had; before, such a dish could not be packed. Dishes packed earlier are untouched. Tests: `tests/unit/slim.test.ts`, `mend.test.ts`, 8 of 8.
+
+## 29 December, seven free days, then a plan (Claude)
+
+- Owner, 29 December: without signing in, limited use for seven days; then signing in and a plan, bought only in the App Store or Google Play. The rule is switched off (`plans.required`), and nobody sees any of this until the owner switches it on.
+- `apps/mobile/plans/gate.ts`: after the free days every page leads to the plan page, except help, the legal papers, somebody's own data, signing in, and a dish that is on the stove. "Me" says from the first day how many days are left and that a plan is needed after them; it is never called a trial.
+- The plan page (`page.ts`, `open.ts`) says what a plan gives. On the website nothing is sold: it says that plans are bought in the apps. The words are in all 71 languages, written by machine and read by no native speaker.
+- **The first day is kept only while plans are needed.** With the rule off nothing about it is stored, and "Erase my data" takes away one that was. With the rule on it stays after erasing, and the erase page and the privacy policy must say so before the owner switches it on.
+- Tests: `tests/e2e/plans.spec.ts`, `tests/unit/shop-plain.test.ts`, `plan-seat.test.ts`.
+
+## 29 December, what an independent attack found in the console and the shop, closed (Claude)
+
+An attacker's session tried the joined branch (812ac52) on a throwaway copy and found seven things. Each is now a test that failed before and holds after. Nothing was applied to a hosted project; both migrations were changed in place, because neither is applied anywhere. The applied `20261228202144_accounts.sql` is untouched.
+
+- **HIGH, the password alone made anybody the owner until the owner had enrolled.** Now the owner sits down with a one-time set-up code from the SQL editor (`select private.owner_new('<address>');`), and the database pins the one authenticator that was set up with it. Until then, and for every other authenticator, nobody is the owner. The console's first page has the field "Set-up code" behind "First time, or a new phone?". [The owner's steps](store-listing.md#the-owner-console-sitting-down-the-first-time).
+- **MEDIUM, junk kept the stores' notices out.** The stores' addresses count per caller and only what came to nothing; what Apple signed is always kept.
+- **MEDIUM, a stranger locked the console's sign-in.** The sign-in counts by caller first; the count for everybody is only reached by callers within their own.
+- **MEDIUM, one address used up the whole server's minute.** A count per caller stands in front (1,200 calls a minute), the one for everybody is 12,000, pages and pictures are counted apart. Behind a proxy the caller the proxy names is believed only from the proxy's own addresses (`KUCINO_PROXIES`); without the list nothing a caller can write is believed.
+- **LOW:** a brake per person on `/v1/shop/accept`; a gift takes the shop's lock for the person and never overwrites a bought plan; on an equal moment a word never undoes "taken back".
+- **Also:** `/v1/demo` says `person.id` beside the address (the store needs the account's tag), and the tests expect it; the console's browser test buys through the shop's own call instead of writing a plan row.
+- **Taking it out again:** `docs/engineering/undo/shop.sql` and `owner.sql`, held to the migrations by a test (undo, then both apply again without an error).
+- **A second attack found no way in and four things to close, closed:** the console's sign-in no longer counts one address over all callers (twenty places could lock the owner out); the server has no count for everybody any more (ten callers could stop the app for all; the 12,000 above is gone); failed posts at Apple's address are counted, 120 a minute for one caller, then `429` after a second, and what Apple signed is still always kept; `undo/owner.sql` refuses while the shop's tables are there, and `undo/shop.sql` runs in either order. Each has a test. What is left is in the review request.
+- **Papers:** [data and API 6a, 6b, 6b-2, 6c](../data-api.md), [review request 57 and 58](review-request.md).
+- **Not verified, said in the review request:** Supabase's own behaviour (`auth.sessions.factor_id`, enrolling below `aal2`, reading `auth.mfa_factors` as `postgres`) is from its source and documentation, not from a run; Vercel behind Cloudflare was not tried, and Cloudflare's pages could not be opened from here.
+- **Checked here:** typecheck clean; lint 50 warnings and no error, none in a file of this work; `npm test` 746 tests, 745 pass in the whole run, and the one that did not (`account-outage`, a test of waiting times) passes alone three times of three; the database tests on a throwaway Postgres 16; the whole build passes with 413 KiB of code before the app opens; in Chromium `owner-console`, `owner-set`, `account`, `plans` and `settings`: 62 of 62.
+
+## 29 December, in-app purchases joined to the accounts and the owner's tables (Claude)
+
+- **Server:** `/v1/shop/accept` is answered for who is signed in, as the accounts' own door says, and for nobody the page names. `/v1/shop/apple` and `/v1/shop/google` are for the stores' servers: no page, no cookie, their own size limit and their own pace. Without the shop's secret every one of them is `404 shop_unavailable`. The hosted entry reads the same settings; the web host's routes already sent `/v1/…` to the function.
+- **Database** (`supabase/migrations/20261229120000_shop.sql`, applied to no project): the table of purchases, the table of testers, and four functions that open only with a secret whose hash the database keeps. The secret is made in Supabase's SQL editor and pasted into Vercel, nowhere else. A plan is written only through `private.set_plan`; one purchase belongs to one account; a refund ends the plan in the same moment; a deleted account's purchases go with it; "plans are required" now waits for a kept purchase from a live store.
+- **Apple's root** was compared with the certificate file in the npm package `@foxy.io/apple-pay-decrypt` 2.0.1 and with the constant in `app-store-server-api` 1.0.0: the same. A test holds certificate and pin together. Apple's own page is still to be looked at once.
+- **Tests:** every wrong caller of the database functions (`supabase/tests/shop.sql`), and the whole way through the server onto a throwaway Postgres: bought, at once in the plan, another person with the same purchase, refunded by a notice from "Apple", the older notice after the newer, the account deleted.
+- **Checked here:** typecheck clean; lint without errors; `npm test` 720 tests, 715 pass. The five that fail failed before this work on this branch: three want `build/library/index.json`, which this working copy does not have, one more is the recipe journey that needs the same, and one says the plan page's new words are missing from the other languages. Database tests 82 of 82 on a throwaway Postgres 16.
+- **Others' files changed for the new rule:** `supabase/tests/owner.sql`, `supabase/tests/accounts.sql` and `tests/storage/owner-desk.test.ts` (which functions a guest may call; what makes "plans are required" possible), and the function `private.owner_write_settings`, written again in the new migration with one condition changed.
+- **Papers:** [data and API, 6b-2](../data-api.md), [review request 58](review-request.md), [the owner's steps](store-listing.md#in-app-purchases-the-two-plans).
+- **Not done:** nothing was applied to a hosted project, and no store, key or phone was used. The owner console has no button for testers. Google's push is still not checked for its sender.
+
+## 29 December, the pages of the owner site (Claude)
+
+- Owner, 29 December: "make the owner console that can manage and change the subscription of the users. Create a functional owner site that can configure all settings of kucino". These are its pages, at `/owner/`, over the engine of the entry below. No server code, contract or migration was changed.
+- `apps/owner`: Enter (address and password, the authenticator's code, the first set-up), People (search, a person, give or end Premium, delete after typing the address), Settings (parts, limits, look, notice, dishes, plans; a switch or a stepper saves by itself and goes back if it is refused, texts and lists have a Save that comes when something changed), History (the log in sentences), Leave. Strict TypeScript without a framework or a new dependency; every answer of the server is read by zod before it is believed.
+- `tools/owner.ts` bundles it into `build/owner/{index.html,owner.js,owner.css}` and can be run alone. The app's files, its offline cache and its opening are untouched. zod's messages in other languages are left out, which halves the script.
+- The look is Kucino's Cozy colours by the device's light or dark, with the system's own letters: the page's rules (`apps/api/owner/page.ts`) allow no font file.
+- Tests: `tests/unit/owner-pages.test.ts`, `owner-sentences.test.ts`, two more in `owner-apart.test.ts`; `tests/e2e/owner-console.spec.ts` runs the real server on a throwaway Postgres with the migrations on it, with sign-in by the stand-in. For that `tests/storage/cluster.ts` and `console.ts` give their parts to a browser test as well, and `doorway.ts` takes a keeper of rows.
+- Evidence, with work/owner at bb59a1b merged in: `npm test` 675 of 675; `owner-console.spec.ts` in Chromium 17 of 17 (axe, width and 44 px targets on every page at 320, 390, 834, 1440 in light and dark, and 2560 in both); typecheck clean; lint 49 warnings as before, no error; the whole build passes with 411 KiB of code before the app opens. The other browser tests were not run again, but for `account.spec.ts`, which shares the doorway.
+- Not tried: a real project, a real authenticator picture, a phone, Safari or any browser but Chromium, a screen reader.
+
+## 29 December, the owner console's engine, settings and plans (Claude)
+
+- Owner, 29 December: a console for the owner; seven limited days, then a plan bought only in the App Store and Google Play. This is the engine: contract, database migration (applied nowhere), server, and the settings applied by the server and the page. The console's pages and the shop are other work. Review request, section 57.
+- `packages/contracts/settings.ts`: one catalogue (`parts`, `limits`, `dishes`, `notice`, `look`, `plans`), every key with a built-in value, read key by key so that a broken one falls back alone. No price in it. `packages/domain/standing.ts`: the one rule "may this person go on", used by server and page.
+- `supabase/migrations/20261229090000_owner.sql`: `private.owners`, `settings`, `plans`, `owner_log`, and the functions over them; every call checks the table of owners, the second factor and the live sign-in in the database itself.
+- `apps/api/owner`: `/owner/` and `/owner/v1/*` (enter, factor, verify, me, leave, people, plan, delete, settings, log, dishes), its own cookie, brakes and headers; 404 without a project. `apps/api/settings`: public settings read with the publishable key, kept a minute, never waited for; hidden dishes, parts and limits held by the server.
+- The page reads `settings` and `plans` from `POST /v1/demo` (`apps/mobile/plans/state.ts`, `shell/parts.ts`): no tab, link or button for a part that is off, the owner's line on Home, the default look, limits from the settings. No new text for the 71 catalogues.
+- Evidence and what was not run: in the handoff of this branch and in section 57.
+
+## 29 December, signing in without a guest or an admin (Claude)
 
 - Owner, 29 December: "no guest no admin. Just implement the signing in features. But user can use the app without signing in but limited." This stage changes no database and uses only the tables already applied. It stays switched off while the project is not named in the environment.
 - The admin is gone: the page "Are you the admin?", `KUCINO_ADMIN_EMAIL`, `admin` in the contract and in every test, and the reading of `amr` that only served it (`apps/api/account/project.ts`, `token.ts`, `door.ts`, `routes.ts`, `packages/contracts/account.ts`).
@@ -19,6 +183,17 @@ Newest first from here on: the entries below this one are in the order they were
 - Nobody is asked to sign in when the app opens: the door after the first questions and `greet` are removed from `apps/mobile/main.ts`. Sign-in is the address, then the code, with a quiet "Not now" under it that leads back. The rows "Sign in" / "Account" in Me and Settings are as before, and so is deleting the account.
 - Without signing in 20 hearts and 3 planned days are kept. At the limit the sheet names it ("You saved 20 dishes", "You can plan 3 days") and offers "Sign in" and "Not now". What was kept before stays.
 - Evidence at this commit: `npm test` 624 of 624 (623 before, one new); `tests/e2e/account.spec.ts` in Chromium 11 of 11 against the stand-in (390 wide, and 320/390 dark/834 for the scan); typecheck clean; lint 49 warnings as before, no error; 405 KiB of code before the app opens. Not run: the other browser tests, WebKit, any phone, any real project.
+
+## 29 December, in-app purchases: two plans, both stores, switched off (Claude)
+
+- **Server** (`apps/api/shop`): reads Apple's signed transactions and V2 notifications with Node's own crypto and no new package, asks Google through an interface, and keeps one rule: a purchase belongs to one person, the newest word of the store wins, a sandbox purchase opens nothing except for a marked tester. Off unless its variables are set. 31 tests with keys and certificates made in the tests: other bundle, other person, expired, revoked, sandbox, forged chain, wrong algorithm, replay, two people with one purchase, notifications out of order.
+- **Page** (`packages/contracts/shop.ts`, `apps/mobile/plans/shop.ts`): the channel `shop` and the state of buying as one of eleven kinds, with no look. Fetched when the plan page opens; a test holds that nothing the app starts with imports it. A Google proof may now come without its plan: Google Play does not tell the phone the plan of a purchase it finds later, and the server takes it from Google anyway.
+- **iPhone** (`Shop.swift`, `ShopOrder.swift`): StoreKit 2. Listens for transactions from the first moment, finishes one only after the server accepted it, and "manage" opens Apple's own sheet. Checked on Linux against a stand-in for StoreKit, never by Xcode.
+- **Android** (`Shop.java`, `ShopOrder.java`): Google Play Billing 9.2.1, the newest on 28 December. The build still has no Gradle: `billing.lock` pins 56 files by hash, `libraries.py` unpacks them, refuses machine code and joins the manifests, and R8 leaves out what nothing reaches. The unsigned store bundle grew from 48,593 to 426,059 bytes. Built twice, the same bytes.
+- **Papers:** [the owner's clicks in both consoles, the variables, and what the rules say](store-listing.md#in-app-purchases-the-two-plans); [review request 58](review-request.md); the privacy answers now declare Purchase History on both stores, and the privacy manifest with them.
+- **No price is in any file.** The app shows only what the App Store or Google Play returns.
+- **Not done:** no account, key, purchase, upload or signing; no phone ran it. The pinned Apple root and Google's field names are from memory, because `www.apple.com`, `developers.google.com`, `support.google.com` and `supabase.com` were refused by this machine's network. The server's routes are not yet joined to `server.ts`.
+
 
 ## 20–21 December 2026, foundation
 
@@ -622,6 +797,21 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Weight:** a picture behind a dish may be 25 KB at most. Stills now come in three sizes: 288, 480 and 760 px.
 - **Not yet:** the dishes shown with the owner's photograph keep that photograph and need nothing behind it.
 - **Tests:** `tests/unit/backdrops.test.ts`, `tests/e2e/air.spec.ts`.
+
+## 28 December, ready to build for the stores (Claude)
+
+The owner asked for the Android bundle and the iPhone app to be prepared and uploaded for review. From here that goes as far as the signature: keys, accounts and every upload are the owner's. **Nothing was signed or uploaded, no paid machine was started, and no build starts by itself.** Store builds are Codex's by AGENTS.md; the owner asked for them here, so they are listed for Codex in [the review request](review-request.md), section 46.
+
+- **Android:** the unsigned bundle was built here twice with the same bytes: 48,593 bytes, `com.nasrinai.kucino`, version 1.0.0, code 1, Android 11 to 16, permissions for the internet and the microphone. The details are in [native-recipes.md](native-recipes.md#build-workflow). It was never on a phone.
+- **One build number for both apps,** typed when a build is started. Use **1** the first time. It no longer comes from the count of runs, which each pipeline would count differently.
+- **iPhone:** the Xcode project now builds only the app people install. Target, scheme and product were still called "KucinoDemo" and the bundle id was empty. The translated texts for Filipino and Italian were not in the project, so an archive would have shown English. The store Info.plist is now written by a small Python script that Linux can check. **Xcode has still never built it.**
+- **Privacy file of the iPhone app** (`PrivacyInfo.xcprivacy`) said that nothing is collected. It now names what the server keeps: hearts and cooked dishes, the random number they are kept under, and the web host's record of requests. Allergies and diet only pass through, which Apple does not count and Google does. The reason for each answer is in [store/README.md](../../store/README.md#privacy-answers).
+- **GitHub workflow:** Xcode 27.2 is named, as in the owner's other apps. A new box, off by default, lets Apple check a signed iPhone app and uploads it to TestFlight, from `main` only. It can never send anything to App Review. Android stays a file to download.
+- **`codemagic.yaml`, new,** in the owner's pattern: an unsigned first build, a signed IPA, a signed AAB, and a TestFlight upload as a workflow of its own. Codemagic's pages could not be opened; the keys come from the source of those pages, and each gap is marked in the file.
+- **A store folder, new** ([`store`](../../store/README.md)): one file for each store text, both privacy forms with reasons, the Health apps declaration, age rating, encryption, the review rules with "Missing" where something is not there, and notes for App Review. [OWNER.md](../../store/OWNER.md) has the owner's steps in order and the risks. `store-listing.md` now only points there, and its privacy draft gave way to the public pages.
+- **Not done, and in the way:** no screenshots; the live site does not carry this release or the four public pages; no real database; Android asks for the microphone without a screen before it; Apple may refuse an app that shows a website (rule 4.2); the Apple team has no free distribution certificate. No lawyer has read anything.
+- **After a second reader went through it, the same day:** on GitHub the two signing steps now refuse any branch but `main`, as the upload already did, and the keys move to a protected environment, `app-stores`, that the owner makes and approves each signed run from, as in Vayad. A failed Android signature now says what to check. The iPhone build reads the kind of certificate from the certificate. The glass corner is made the way Apple's page documents. The subtitle is "Every dish, down to the gram", because many pictures are AI-made. The owner's steps say what has to come first, name two more forms (Advertising ID, Content Rights), and ask for a look at the web host, where the AI reader is a setting and not part of a build.
+- **Tests:** `tests/native/check.py` (28 checks, 4 of them new: Codemagic, the build number, the IPA check and the privacy file), `tests/unit/store.test.ts` (6).
 
 ## 28 December, Settings and Me again (Claude)
 

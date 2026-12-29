@@ -38,6 +38,63 @@
     font-size: 0.83rem;
   }
 
+  /* An ingredient that holds a food people are allergic to stands on a reddish tile, with its name
+     in words. One that may hold it, and only for whoever is allergic to it, on a yellowish one. */
+  :root {
+    --alarm: #e5484d;
+    --perhaps: #e0a100;
+    --blush: 17%;
+  }
+  :root[data-appearance="dark"] {
+    --alarm: #ff5b5f;
+    --perhaps: #f2b53c;
+    --blush: 27%;
+  }
+  :is(.ingredients, .gather, .needs) li:is(.holds, .may-hold) {
+    --hue: var(--alarm);
+    background: color-mix(in srgb, var(--hue) var(--blush), var(--card));
+    border-radius: var(--large);
+  }
+  :is(.ingredients, .gather, .needs) li.may-hold {
+    --hue: var(--perhaps);
+  }
+  /* The one whose place in the dish is being shown is a shade stronger, as on every other tile. */
+  .ingredients li.chosen:is(.holds, .may-hold) {
+    background: color-mix(in srgb, var(--hue) calc(var(--blush) + 16%), var(--card));
+  }
+  .gather li:is(.holds, .may-hold) {
+    padding: 6px 6px 9px;
+    border-radius: var(--medium);
+  }
+  /* A line of a list has no room of its own around it, so it takes some from the page's edge. */
+  .needs li:is(.holds, .may-hold) {
+    margin: 4px -10px;
+    padding: 8px 10px;
+    border-radius: var(--medium);
+  }
+  .holds-words {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding-top: 3px;
+    color: var(--danger);
+    font-size: max(11px, 0.76rem);
+    font-weight: 750;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  /* On tiles it always lies at the foot, so in one row they stand side by side at one height. */
+  :is(.ingredients, .gather) .holds-words {
+    margin-top: auto;
+  }
+  .may-hold .holds-words {
+    color: var(--sub);
+  }
+  .holds-words svg {
+    flex: none;
+    align-self: center;
+  }
+
   .nutrition {
     margin-top: 1.6rem;
     padding: 16px;

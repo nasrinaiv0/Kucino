@@ -1,0 +1,81 @@
+# Sends the iPhone and iPad app to TestFlight from the Run workflow button, and never by itself:
+# signing and uploading need the owner's yes each time.
+# Nothing here can send a build to App Review: that stays a press of the owner's in App Store Connect.
+# Setup and keys: docs/engineering/app-builds.md. The keys belong to the environment app-stores.
+# Do not rename this file: the build number counts its runs, and Apple refuses a number it has seen.
+name: iPhone app to TestFlight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One upload at a time. A newer one waits, and only the newest one that waits is built.
+concurrency:
+  group: iphone-testflight
+  cancel-in-progress: false
+
+jobs:
+  # Macs are scarce. Ask Apple whether the keys work before waiting for one.
+  ready:
+    name: Keys
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: app-stores
+    outputs:
+      ready: ${{ steps.keys.outputs.ready }}
+      team: ${{ steps.keys.outputs.team }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: keys
+        name: Check the keys, the app and what it may use
+        run: python3 -B -m tools.app_release iphone-ready
+        env:
+          APPLE_CERTIFICATE_KEY: ${{ secrets.APPLE_CERTIFICATE_KEY }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          IOS_ICLOUD: ${{ vars.IOS_ICLOUD }}
+      - name: Find or make the store certificate
+        if: steps.keys.outputs.ready == 'true'
+        run: python3 -B -m tools.apple_signing certificate
+        env:
+          APPLE_CERTIFICATE_KEY: ${{ secrets.APPLE_CERTIFICATE_KEY }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+
+  testflight:
+    name: Build, sign and upload
+    needs: ready
+    if: needs.ready.outputs.ready == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 45
+    environment: app-stores
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      APPLE_TEAM_ID: ${{ needs.ready.outputs.team }}
+      IOS_ICLOUD: ${{ vars.IOS_ICLOUD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Xcode and the iOS SDK
+        run: |
+          xcodebuild -version
+          test "$(xcrun --sdk iphoneos --show-sdk-version)" = 27.2
+          echo "IOS_BUILD=$((100 + GITHUB_RUN_NUMBER)).$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - name: Build the app without a key
+        run: sh apps/native/ios/archive.sh
+      - name: Sign, check and upload to TestFlight
+        run: bash apps/native/ios/testflight.sh
+        env:
+          APPLE_CERTIFICATE_KEY: ${{ secrets.APPLE_CERTIFICATE_KEY }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+      - run: echo "Build $IOS_BUILD was uploaded. Apple needs some minutes before it shows under TestFlight. Nothing was sent to App Review." >> "$GITHUB_STEP_SUMMARY"

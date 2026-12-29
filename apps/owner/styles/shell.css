@@ -1,0 +1,409 @@
+/* The frame of every page, the first page, and what lies over a page. */
+.top {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  max-width: 1184px;
+  margin-inline: auto;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 0 var(--edge);
+}
+.brand {
+  color: var(--sub);
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.page {
+  max-width: 1184px;
+  margin-inline: auto;
+  padding: 8px var(--edge) calc(var(--bar) + 32px);
+}
+.page h1 {
+  margin-bottom: 16px;
+}
+.narrow {
+  max-width: 720px;
+}
+.tabs {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  height: var(--bar);
+  padding: 6px 12px env(safe-area-inset-bottom, 0px);
+  background: var(--card);
+}
+.tab {
+  display: grid;
+  flex: 1 1 0;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  max-width: 136px;
+  height: 52px;
+  border-radius: 26px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.tab[aria-current] {
+  background: var(--chosen);
+  color: var(--ink);
+}
+.menu {
+  position: relative;
+  flex: none;
+}
+.menu-list {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 4;
+  width: max-content;
+  min-width: 208px;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 8px;
+  border-radius: var(--large);
+  background: var(--lift);
+  box-shadow: 0 8px 32px var(--shade);
+}
+.menu-head {
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: var(--medium);
+  font-weight: 600;
+  text-align: start;
+}
+.menu-item.grave {
+  color: var(--danger);
+}
+.toast {
+  position: fixed;
+  inset: auto 16px calc(var(--bar) + 12px);
+  z-index: 5;
+  width: fit-content;
+  max-width: 440px;
+  margin-inline: auto;
+  padding: 12px 20px;
+  border-radius: var(--large);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
+}
+.toast.shown {
+  opacity: 1;
+  visibility: visible;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 48px 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.empty-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.empty .soft {
+  margin-top: 12px;
+}
+.below {
+  display: grid;
+}
+.below > .soft {
+  justify-self: center;
+  margin-top: 16px;
+}
+/* Shapes as large as what comes. */
+.bones {
+  display: grid;
+  gap: 8px;
+}
+.bone {
+  height: 56px;
+  border-radius: var(--medium);
+  background: var(--soft);
+}
+.bone.title {
+  width: 60%;
+  height: 36px;
+}
+.bone.field {
+  height: 52px;
+}
+.bone.person {
+  height: 64px;
+}
+.bone.plan {
+  height: 176px;
+  border-radius: var(--large);
+}
+.bone.fact {
+  height: 44px;
+}
+.bone.group {
+  height: 280px;
+  border-radius: var(--large);
+}
+.bone.entry {
+  height: 52px;
+}
+.bone.square {
+  width: 208px;
+  height: 208px;
+  border-radius: var(--large);
+}
+/* The first page. */
+.door {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  max-width: 400px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: max(48px, 14dvh) var(--edge) 32px;
+}
+.question {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+/* Asked for the first time only: closed, it is one quiet line under the password. */
+.first-body {
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+.first summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--tap);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.first summary::-webkit-details-marker {
+  display: none;
+}
+.first summary::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin-inline-start: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.first[open] summary::after {
+  transform: rotate(180deg);
+}
+.setup {
+  font:
+    600 1.0625rem / 1 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.code {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+.enrol {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+/* Always dark on white: a camera has to read it. */
+.qr {
+  width: 208px;
+  height: 208px;
+  padding: 16px;
+  border-radius: var(--large);
+  background: #ffffff;
+}
+.secret {
+  font:
+    600 1rem / 1.5 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+/* A sheet: from below on a phone, in the middle of a larger screen. */
+.sheet {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: hidden;
+}
+.sheet[open] {
+  display: grid;
+  align-items: end;
+}
+.sheet::backdrop {
+  background: #170e0a80;
+}
+.sheet-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(100dvh - 24px);
+  border-radius: 28px 28px 0 0;
+  background: var(--sheet);
+}
+/* In the dark a sheet is lighter than the page, and what lies on it lighter again. */
+@media (prefers-color-scheme: dark) {
+  .sheet-panel {
+    --soft: var(--lift);
+  }
+}
+.tall .sheet-panel {
+  height: calc(100dvh - 24px);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px 8px 20px;
+}
+.sheet-head h2 {
+  font-size: 1.375rem;
+}
+.sheet-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  padding: 4px 20px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet-foot {
+  display: grid;
+  gap: 12px;
+  padding: 0 20px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+.sheet-foot > .main {
+  margin-top: 4px;
+}
+.sheet-foot:not(:has(> .main:not([hidden]))) {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.ends {
+  color: var(--muted);
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .sheet[open] {
+    place-items: center;
+  }
+  .sheet-panel {
+    width: 440px;
+    border-radius: 28px;
+  }
+  .tall .sheet-panel {
+    width: 560px;
+    height: min(760px, calc(100dvh - 64px));
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --edge: 32px;
+    --bar: 0px;
+  }
+  .top {
+    grid-template-columns: 1fr auto 1fr;
+    padding: 16px 32px;
+  }
+  .top > .menu {
+    justify-self: end;
+  }
+  .page {
+    padding-top: 16px;
+  }
+  .tabs {
+    position: static;
+    height: auto;
+    padding: 0;
+    background: none;
+  }
+  .tab {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    max-width: none;
+    height: var(--tap);
+    padding-inline: 20px;
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    transform: translateY(12px);
+    transition:
+      transform 0.45s var(--spring),
+      opacity 0.2s,
+      visibility 0.2s;
+  }
+  .toast.shown {
+    transform: none;
+  }
+  .sheet[open] .sheet-panel {
+    animation: rise 0.45s var(--spring);
+  }
+  .sheet[open]::backdrop {
+    animation: come 0.2s;
+  }
+  .menu-list {
+    animation: come 0.14s;
+  }
+  .bone {
+    animation: wait 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(64px);
+    opacity: 0;
+  }
+}
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wait {
+  to {
+    opacity: 0.45;
+  }
+}

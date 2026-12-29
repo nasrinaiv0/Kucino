@@ -24,6 +24,7 @@ import { leftOut, reply, type Said } from './reply.ts'
 import { type Step, stepsOf } from './steps.ts'
 import { type Choice, thread } from './thread.ts'
 import { weekTalk } from './week.ts'
+import { shopWindow } from './window.ts'
 import { adopt, asRequest, fresh, keepWish, readWish, type Wish } from './wish.ts'
 
 type Actions = {
@@ -67,7 +68,7 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
   const talk = thread()
   const places = placesOf(kitchen, actions.origin)
   const sentence = brief({ places, change: (next) => ask(next) })
-  const row = dishes({ open: actions.open, turned, keep: keepMeal })
+  const row = dishes({ kitchen, open: actions.open, turned, keep: keepMeal })
   const meals = day({ title: named, pin })
   const shop = groceries({ cards: () => kitchen.cards, change: edit })
   // What this person eats is one line: in the form before the first answer, under the sentence after.
@@ -101,6 +102,7 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
     more: () => (week.active() ? week.form() : planForm(wish, places, (next) => ask(next))),
   })
   const note = connection(() => ask(wish, asked))
+  const display = shopWindow(kitchen, actions)
   const waiting = el(
     'div',
     'plan-waiting',
@@ -138,15 +140,19 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
     el(
       'div',
       'page-scroll',
-      el('h1', 'plan-title', title),
-      talk.root,
-      start.root,
-      first.root,
-      sentence.root,
-      after.root,
-      note.root,
-      week.root,
-      el('div', 'plan-grid', body, side),
+      // Side by side where there is room (styles/desk.css): what is shown, and beside it the talk.
+      el(
+        'div',
+        'plan-talking',
+        el('h1', 'plan-title', title),
+        talk.root,
+        start.root,
+        first.root,
+        sentence.root,
+        after.root,
+        note.root,
+      ),
+      el('div', 'plan-show', display.root, week.root, el('div', 'plan-grid', body, side)),
     ),
     head(title, glass(meLink())),
     box.root,
@@ -186,6 +192,7 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
     if (plan) list(plan, front)
     else shop.root.hidden = true
     side.hidden = !plan || wish.budget === null
+    display.update(stage.status === 'asking' && !week.active())
     const failed = stage.status === 'failed'
     note.update({ old: answer?.old ? answer : null, failed, unread: failed && Boolean(asked.typed) })
   }
@@ -242,7 +249,9 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
     paint()
     if (plan.understood?.next) row.step(1)
     tell()
-    if (said.typed || said.step) root.querySelector('.page-scroll')?.scrollTo({ top: 0, behavior: 'instant' })
+    if (said.typed || said.step)
+      for (const box of root.querySelectorAll('.page-scroll, .plan-talking, .plan-show'))
+        box.scrollTo({ top: 0, behavior: 'instant' })
   }
   /**
    * Asks the server. A newer question calls an older one off, so answers cannot arrive out of
@@ -379,6 +388,7 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
       pending?.abort()
       week.dispose()
       row.dispose()
+      display.dispose()
       box.dispose()
     },
   }

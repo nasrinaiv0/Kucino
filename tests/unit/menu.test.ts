@@ -196,12 +196,17 @@ test('every picture in the library has its best part chosen', async () => {
   for (const [dish, pictures] of Object.entries(held))
     for (const { shot, focus } of pictures ?? []) assert.ok(focus, `${dish} ${shot} has no focus`)
 })
-test('no library picture sits on a recipe it does not match', async () => {
-  const { known: real } = await records('content/menu')
-  // These show pork or ingredients the recipe does not have, and two of the recipes are marked halal.
-  for (const dish of ['adobo', 'kare', 'sinigang']) assert.deepEqual(real[dish]?.shots, [], dish)
-  assert.deepEqual(real.halo?.shots, [2, 3, 4, 5])
+test('the dishes of the kitchen have their own pictures, and every number is used once', async () => {
+  const { known: real, held } = await records('content/menu')
+  // Their first pictures showed pork or foods the recipe does not have. These were made for the recipes.
+  const files = (await readdir('content/recipes')).filter((file) => file.endsWith('.json'))
+  for (const dish of files.map((file) => file.slice(0, -5)))
+    assert.deepEqual(
+      held[dish]?.map(({ shot }) => shot),
+      [1, 2, 3, 4, 5],
+      dish,
+    )
   const numbers = Object.values(real).map(({ library }) => library)
-  assert.equal(new Set(numbers).size, 492)
-  assert.equal(numbers.length, 492)
+  assert.equal(new Set(numbers).size, 500)
+  assert.equal(numbers.length, 500)
 })

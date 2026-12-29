@@ -105,6 +105,10 @@ export class Facts {
   get balance(): Balance {
     return this.#foods.balance
   }
+  /** What one ingredient has, or may have, that people are allergic to. */
+  held(ingredient: string) {
+    return allergensOf([ingredient], this.#allergens)
+  }
   /** Whether these ingredients have, or may have, something a person is allergic to. */
   risks(ingredients: readonly string[], allergies: readonly Allergen[]) {
     return mayHold(ingredients, allergies, this.#allergens)

@@ -1,15 +1,19 @@
 import type { Dish, Menu, Plan } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import type { Kitchen } from '../data.ts'
 import { deck } from '../home/deck.ts'
 import { CalendarHeart, Check, CookingPot, Help, Warning } from '../icons.ts'
+import { onRoom, panes } from '../shell/room.ts'
 import { action, append, button, el, fill, icon, local, t } from '../ui.ts'
 import { likedLine, macroLines } from './facing.ts'
 import { saveToPlanner } from './keep.ts'
+import { liveTable } from './live.ts'
 import { type Find, shownIn } from './pictures.ts'
 import { count as figure, fitLine, people, priced } from './words.ts'
 
 type Shown = { dish: Dish; card: RecipeCard }
 type Options = {
+  kitchen: Kitchen
   open: (card: RecipeCard, portions: string) => void
   /** The dish facing the person changed, by a swipe or by "Next dish". */
   turned: (dish: Dish) => void
@@ -19,9 +23,9 @@ type Options = {
 const GLYPH = { fits: Check, unsure: Help, over: Warning } as const
 
 /** Up to five dishes on the turning counter, and what the one in front costs. */
-export function dishes({ open, turned, keep: save }: Options) {
-  // The card already carries the name in view; this one is for screen readers, as the dish changes.
-  const name = el('h2', 'sr')
+export function dishes({ kitchen, open, turned, keep: save }: Options) {
+  // A card on the counter carries the name in view. Then this one is only read aloud (plan.css).
+  const name = el('h2', 'dish-name')
   const fit = el('p', 'plan-fit')
   const makes = el('p', 'quiet')
   const count = el('span', 'plan-count')
@@ -50,7 +54,20 @@ export function dishes({ open, turned, keep: save }: Options) {
   let menu: Menu | null = null
   let find: Find = () => null
   let balance = false
-  let current: ReturnType<typeof deck> | null = null
+  let current: {
+    root: HTMLElement
+    settle?: () => void
+    show: (index: number) => void
+    dispose: () => void
+  } | null = null
+  /** Set once the 3D could not be had, so that the pictures stand in for it from then on. */
+  let flat = false
+  let again = () => {}
+  // The window was opened or folded: the counter turns into the table, or back.
+  const quiet = onRoom(() => {
+    key = ''
+    again()
+  })
   function face(index: number, tell = true) {
     const front = shown[index]
     if (!front) return
@@ -91,6 +108,25 @@ export function dishes({ open, turned, keep: save }: Options) {
   function go(index: number) {
     if (shown.length) current?.show(((index % shown.length) + shown.length) % shown.length)
   }
+  function table(cards: RecipeCard[], start: number) {
+    const live = liveTable(kitchen, {
+      turned: (index) => face(index),
+      failed() {
+        flat = true
+        key = ''
+        again()
+      },
+    })
+    live.show(cards, start)
+    return {
+      root: live.root,
+      dispose: live.dispose,
+      show(index: number) {
+        live.go(index)
+        face(index)
+      },
+    }
+  }
   return {
     root,
     go,
@@ -99,6 +135,7 @@ export function dishes({ open, turned, keep: save }: Options) {
     step: (by: number) => go(at + by),
     /** `keep` leaves the dish in front where it is; without it the best one comes forward. */
     update(plan: Plan, cards: RecipeCard[], keep: boolean) {
+      again = () => this.update(plan, cards, true)
       const before = keep ? shown[at]?.dish.recipeId : null
       menu = plan.menu
       find = shownIn(cards)
@@ -122,20 +159,26 @@ export function dishes({ open, turned, keep: save }: Options) {
         current?.dispose()
         current?.root.remove()
         const prices = new Map(shown.map(({ dish, card }) => [card.id, priced(dish.total_minor, dish.fits)]))
-        current = deck(
-          shown.map(({ card }) => card),
+        const cards = shown.map(({ card }) => card)
+        const small = deck.bind(
+          null,
+          cards,
           start,
           t('Dishes that suit your plan', 'Mga putaheng bagay sa plano mo', 'Piatti adatti al tuo piano'),
           (index) => face(index),
           (card) => open(card, shown.find((one) => one.card === card)?.dish.portions ?? ''),
           (card) => prices.get(card.id) ?? '',
         )
+        current = panes() === 2 && !flat ? table(cards, start) : small()
         root.prepend(current.root)
-        if (root.isConnected) current.settle()
+        if (root.isConnected) current.settle?.()
       }
       face(start, false)
     },
-    settle: () => current?.settle(),
-    dispose: () => current?.dispose(),
+    settle: () => current?.settle?.(),
+    dispose() {
+      quiet()
+      current?.dispose()
+    },
   }
 }

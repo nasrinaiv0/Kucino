@@ -1,0 +1,15 @@
+{
+ "layers": [],
+ "bodies": [
+  {"name": "beef", "kind": "lump", "where": [2, 3, 1], "tall": 0.75, "sink": 0.4, "crag": 0.035, "grain": 0.35, "finish": "meat", "gain": 0.6, "own": 1, "side_tone": [125, 76, 50]},
+  {"name": "potato", "kind": "slab", "where": [7, 4], "high": 1.8, "sink": 0.55, "crag": 0.02, "rough": 0.35, "finish": "wet", "edge": 0.28, "side_tone": [235, 168, 84]},
+  {"name": "carrot", "kind": "slab", "where": [14, 18], "high": 1.8, "sink": 0.55, "crag": 0.02, "rough": 0.35, "finish": "wet", "edge": 0.28, "side_tone": [205, 72, 42]},
+  {"name": "beet", "kind": "log", "where": [13, 9, 8, 20, 17, 16, 30, 10, 29, 19, 22, 26, 24], "tall": 0.9, "sink": 0.55, "crag": 0.02, "rough": 0.2, "fit": "none", "own": 1},
+  {"name": "cabbage", "kind": "leaf", "where": [12, 21, 5, 11, 25], "high": 0.13, "rough": 0.22, "mixed": 1, "step_up": 1},
+  {"name": "cream", "kind": "mound", "where": [0], "high": 1.1, "full": 0.5, "rough": 0.35, "finish": "cream", "side_tone": [245, 238, 228]},
+  {"name": "dill", "kind": "strew", "where": [0, {"circle": [827, 835, 630]}], "shape": "needle", "size": 0.8, "pick": "green", "cover": 0.05, "count": 230, "rough": 0.5}
+ ],
+ "outside": [236, 229, 219],
+ "wet": 0.9,
+ "spills": "sauce"
+}

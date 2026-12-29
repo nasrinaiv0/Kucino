@@ -11,6 +11,8 @@ export type Claims = {
   expires: number
   /** The sign-in this token belongs to, which it keeps when renewed. */
   session: string | null
+  /** Whether a second factor stands behind this sign-in. Only the owner console asks. */
+  aal: 'aal1' | 'aal2' | null
 }
 
 // A fixed list. `none` and anything signed with a shared secret (HS256) are not in it.
@@ -24,6 +26,7 @@ const said = z.object({
   email: z.email().max(254),
   is_anonymous: z.boolean().optional(),
   session_id: z.uuid().optional(),
+  aal: z.string().max(16).optional(),
 })
 const published = z.object({ keys: z.array(z.unknown()).max(64) })
 const usable = z.looseObject({ kid: z.string().min(1).max(200), kty: z.enum(['EC', 'RSA']) })
@@ -132,7 +135,7 @@ export class Keys {
         : verify('sha256', signed, key, signature)
     const claims = good ? said.safeParse(read(second)) : null
     if (!claims?.success) return null
-    const { iss, aud, exp, sub, email, is_anonymous, session_id } = claims.data
+    const { iss, aud, exp, sub, email, is_anonymous, session_id, aal } = claims.data
     if (
       iss !== `${this.#project.origin}/auth/v1` ||
       ![aud].flat().includes('authenticated') ||
@@ -140,6 +143,9 @@ export class Keys {
       is_anonymous === true
     )
       return null
-    return { id: sub, email: email.trim().toLowerCase(), expires: exp * 1000, session: session_id ?? null }
+    return {
+      ...{ id: sub, email: email.trim().toLowerCase(), expires: exp * 1000, session: session_id ?? null },
+      aal: aal === 'aal1' || aal === 'aal2' ? aal : null,
+    }
   }
 }

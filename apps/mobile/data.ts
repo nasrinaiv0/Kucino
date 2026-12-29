@@ -20,6 +20,7 @@ import { joinMeals, marked, match, readMeals, readSaves, writeSaves } from './ke
 import { Offline } from './offline.ts'
 import { covers } from './plan/food.ts'
 import { readWish } from './plan/wish.ts'
+import { forgetPlan, hearPlans, recallPlans, shownDishes } from './plans/state.ts'
 import type { OfflineCopy, ServerCopy } from './settings/copy.ts'
 import { type Erased, LOST, lapsed, OWED, readOwed, settled, writeOwed } from './settings/owed.ts'
 import { forget, language, preference, stored } from './ui.ts'
@@ -120,6 +121,7 @@ const LOVED = 'kucino-loved'
 const COOKED = 'kucino-cooked'
 /** Whose hearts, week and meals this device holds: the number of an account, once they are in it. */
 const HOLDER = 'kucino-holder'
+type Told = { settings?: unknown; plans?: unknown }
 /** Read each time: another tab may have changed it. */
 const lovedHere = () => readSaves(stored(LOVED), Date.now())
 type Edition = Pick<RecipeCard, 'id' | 'version'>
@@ -140,6 +142,7 @@ function erasedOf(data: unknown): string | null {
 }
 /** The hearts, the week and the meals of one person leave this device. Another's must not meet them. */
 function forgetThings() {
+  forgetPlan()
   for (const key of [LOVED, COOKED, HOLDER]) forget(key)
   forgetWeek()
 }
@@ -251,7 +254,8 @@ export class Kitchen {
    * The answer may change at any time, and so may the collection.
    */
   get cards(): RecipeCard[] {
-    return clearFirst(shownTo(this.every), (card) => cautionOf(card, readWish()))
+    // Not what the owner keeps for a plan this person has not. A dish on the stove is in `every`.
+    return clearFirst(shownTo(shownDishes(this.every)), (card) => cautionOf(card, readWish()))
   }
   listen(cb: () => void) {
     this.#listeners.add(cb)
@@ -301,7 +305,7 @@ export class Kitchen {
     try {
       // An erasing the server has not heard of goes first. Until it has, nothing else is sent.
       if ((await tellOwed()) === 'later') throw new TypeError('owed')
-      const opened = await this.#request<SnapshotMeta & Partial<Door>>('demo', 'POST', {})
+      const opened = await this.#request<SnapshotMeta & Partial<Door> & Told>('demo', 'POST', {})
       profile = opened
       if (this.#account && this.#account !== profile.account) {
         await this.purge()
@@ -312,6 +316,7 @@ export class Kitchen {
       this.disconnected = false
       const { person = null, accounts = false, guest = closed().guest } = opened
       setDoor({ person, accounts, guest })
+      hearPlans(opened, !!person)
       const holder = stored(HOLDER)
       if (person && holder && holder !== profile.account) forgetThings()
     } catch (e) {
@@ -338,6 +343,7 @@ export class Kitchen {
       await this.#cache('door', theDoor())
     } else {
       setDoor(readDoor(await this.#read('door')))
+      recallPlans()
       this.every = (await this.#read<RecipeCard[]>('cards')) ?? []
       this.#account = this.recovery?.account ?? ''
       this.saved = (await this.#read<Bookmark[]>('saved')) ?? []
@@ -509,6 +515,7 @@ export class Kitchen {
     forget(LOVED)
     forget(COOKED)
     forget(HOLDER)
+    forgetPlan(true)
     this.#left = true
     if (number) this.#channel?.postMessage({ erased: number })
     await this.purge()

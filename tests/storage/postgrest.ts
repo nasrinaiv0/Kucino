@@ -18,6 +18,7 @@ const names = (list: string) => {
   if (!all.every((one) => name.test(one))) throw new Error(`not a plain list of columns: ${list}`)
   return all.join(', ')
 }
+const ONE = ['kucino_settings', 'owner_known', 'owner_begin', 'owner_seat', 'owner_write_settings']
 // What the Data API answers for the refusals of the database.
 const STATUS: Record<string, number> = { '23505': 409, '42501': 403, '23514': 400 }
 
@@ -27,6 +28,9 @@ function statement({ method, name: target, query, body, prefer }: Call) {
   const given = Object.entries(body)
   if (rpc) {
     const sent = given.map(([key, value]) => `${names(key)} => ${said(value)}`)
+    // A function that answers one value, or none, is answered as that value and not as rows.
+    if (ONE.includes(rpc)) return `select to_json(public.${rpc}(${sent.join(', ')}))`
+    if (rpc === 'owner_delete_person') return `select public.${rpc}(${sent.join(', ')})`
     return `select coalesce(json_agg(t), '[]') from public.${rpc}(${sent.join(', ')}) t`
   }
   const table = `public.${names(target)}`
@@ -68,19 +72,21 @@ function statement({ method, name: target, query, body, prefer }: Call) {
 
 export function postgresRows(psql: (sql: string, ...more: string[]) => string) {
   return (call: Call): Reply => {
-    const claims = JSON.stringify({ sub: call.me, role: 'authenticated', is_anonymous: false })
+    const { aal, session: session_id } = call
+    const person = { sub: call.me, role: 'authenticated', is_anonymous: false, aal, session_id }
+    const claims = call.anon ? '' : JSON.stringify(person)
     const sql = `\\set VERBOSITY verbose
 begin;
 select set_config('request.jwt.claims', '${claims}', true) \\gset ignored_
-set local role authenticated;
+set local role ${call.anon ? 'anon' : 'authenticated'};
 ${statement(call)};
 commit;`
     try {
       const answer = psql(sql).trim()
       if (call.name === 'rpc/delete_my_account') call.gone()
-      const rows = answer.startsWith('[') ? JSON.parse(answer) : null
+      const rows: unknown = answer ? JSON.parse(answer) : null
       return {
-        status: rows ? (call.method === 'POST' && !call.name.startsWith('rpc/') ? 201 : 200) : 204,
+        status: answer ? (call.method === 'POST' && !call.name.startsWith('rpc/') ? 201 : 200) : 204,
         body: rows,
       }
     } catch (error) {

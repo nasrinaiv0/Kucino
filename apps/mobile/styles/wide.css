@@ -1,0 +1,181 @@
+/*
+ * Home, Explore, the menus and the chefs where a window is wider than a phone and not as low as
+ * one on its side. More stands beside each other, and pictures keep a size at which the food is
+ * seen whole. What stands beside a dish or a step is in styles/beside.css.
+ */
+@layer wide {
+  /* A second menu waits for a screen that has room for it (explore/explore.ts). */
+  .explore .on-table > :nth-child(n + 2) {
+    display: none;
+  }
+  @media (min-width: 600px) and (min-height: 501px) {
+    .page {
+      --edge: clamp(20px, 3.4vw, 56px);
+    }
+
+    /* Home: the counter runs from edge to edge, and what follows it looks up from below. */
+    .deck {
+      --card: clamp(180px, min(70vw, (100svh - 262px - var(--top) - var(--foot)) * 0.714), 640px);
+    }
+    /* Where the tabs stand beside the page, the dishes melt before they reach them. */
+    :root:is([data-bars="rail"], [data-bars="left"], [data-bars="right"]) .deck {
+      --melt: linear-gradient(90deg, #0000, #000 28px);
+      -webkit-mask-image: var(--melt);
+      mask-image: var(--melt);
+    }
+    :root:is([data-bars="right"], [data-bars="rail"][dir="rtl"]) .deck {
+      --melt: linear-gradient(270deg, #0000, #000 28px);
+    }
+    /* On an iPad the name of the app stands level with the tabs. */
+    :root[data-bars="head"] .home .page-scroll {
+      padding-top: var(--top);
+    }
+    .on-table {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 14px;
+    }
+    .explore .on-table > :nth-child(n + 2) {
+      display: flex;
+    }
+    /* Two whole pictures beside each other, not a strip cut out of four. */
+    .table-card .melt {
+      aspect-ratio: 16 / 11;
+    }
+    .covers img:nth-child(n + 3) {
+      display: none;
+    }
+    .categories li {
+      flex: 1 0 var(--cell);
+    }
+    .chef-strip {
+      --many: 4;
+    }
+    .chef-strip li {
+      flex: 0 0 calc((100% - (var(--many) - 1) * 12px) / var(--many));
+    }
+    .top-three {
+      max-width: none;
+    }
+
+    /* Cards in whole rows: the shelves hold 12 or 24 (explore/explore.ts). */
+    .collection,
+    .chef-grid {
+      grid-template-columns: repeat(var(--many, 3), minmax(0, 1fr));
+      gap: 18px 14px;
+    }
+  }
+  /* Also on a phone on its side, where height is dear. */
+  @media (min-width: 600px) {
+    /* Explore: its name, the search and the filters are one row. */
+    .explore .page-head {
+      float: left;
+      margin: 0 28px 10px var(--edge);
+      padding-top: 8px;
+    }
+    [dir="rtl"] .explore .page-head {
+      float: right;
+      margin: 0 var(--edge) 10px 28px;
+    }
+    .explore .page-head h1 {
+      font-size: 2.3rem;
+      line-height: var(--corner);
+    }
+    .explore .page-scroll > .search {
+      margin-block: 8px 10px;
+    }
+    .explore .page-scroll > .search + * {
+      clear: both;
+    }
+    /* Below the tabs of an iPad, for which the page has made room at its head (styles/room.css). */
+    :root[data-bars="head"] .explore .search {
+      top: 8px;
+    }
+  }
+  @media (min-width: 900px) and (min-height: 501px) {
+    .collection,
+    .chef-grid {
+      --many: 4;
+    }
+    /* One card alone in the last row looks lost. */
+    :is(.collection, .chef-grid):has(> :nth-child(4n + 1):last-child) {
+      --many: 3;
+    }
+    .chef-strip {
+      --many: 5;
+    }
+  }
+  @media (min-width: 1200px) and (min-height: 501px) {
+    .collection,
+    .chef-grid {
+      --many: 6;
+    }
+    :is(.collection, .chef-grid):has(
+      > :is(:nth-child(6n + 1), :nth-child(6n + 2), :nth-child(6n + 3)):last-child
+    ) {
+      --many: 5;
+    }
+    .chef-strip {
+      --many: 8;
+    }
+  }
+  @media (min-width: 2300px) and (min-height: 501px) {
+    .collection.collection,
+    .chef-grid.chef-grid {
+      --many: 12;
+    }
+  }
+
+  /* Half open like a laptop, the dish in front stands above the bend and its button below it. */
+  :root[data-fold="table"] .deck {
+    --card: calc((var(--bend-from) - 106px - var(--top)) * 0.714);
+    padding-bottom: 24px;
+    margin-bottom: calc(var(--bend-to) - var(--bend-from) + 8px);
+  }
+  /* The cards are too small there for a name in the middle and marks beside it. */
+  :root[data-fold="table"] .face.photo-card :is(strong, small) {
+    padding-inline-start: 14px;
+    text-align: start;
+  }
+  /* Like a book: the dishes on one side, the menus on the other, nothing in between. */
+  @media (min-width: 600px) and (min-height: 501px) {
+    :root[data-fold="book"] .home .page-scroll {
+      display: grid;
+      grid-template-columns: var(--first) minmax(0, 1fr);
+      column-gap: var(--mid);
+      align-content: start;
+    }
+    :root[data-fold="book"] .home .page-scroll > :not(.counter, .on-table) {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+    :root[data-fold="book"] .home :is(.counter, .on-table) {
+      grid-row: 3;
+      min-width: 0;
+    }
+    :root[data-fold="book"] .home .mine {
+      grid-row: 4;
+    }
+    :root[data-fold="book"] .home .top-dishes {
+      grid-row: 5;
+    }
+    :root[data-fold="book"] .home .categories {
+      grid-row: 6;
+    }
+    :root[data-fold="book"] .home .chef-row {
+      grid-row: 7;
+    }
+    :root[data-fold="book"] .home .counter {
+      grid-column: 1;
+    }
+    :root[data-fold="book"] .home .on-table {
+      grid-column: 2;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      margin-top: 14px;
+    }
+    :root[data-fold="book"] .home .deck {
+      --card: min(100vw * 0.3, (100svh - 262px - var(--top) - var(--foot)) * 0.714);
+    }
+  }
+}

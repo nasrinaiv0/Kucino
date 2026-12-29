@@ -129,10 +129,10 @@ test('turning the phone keeps the place in a recipe', async ({ page }) => {
   // The dish is still flying in from its card. Nothing can be read before it has landed.
   await page.waitForFunction(() => !document.documentElement.matches(':active-view-transition'))
   await facts.evaluate((e) => e.scrollIntoView({ block: 'center' }))
-  // The page notes its place in the frame after a scroll, which is a long one without a GPU.
+  // The page notes its place once a scroll has rested for 120 ms. Nobody unfolds a phone sooner.
   await page.evaluate(
     () =>
-      new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 50)))),
+      new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 250)))),
   )
   for (const shape of ['open', 'side', 'phone'] as const) {
     await turn(page, shape)

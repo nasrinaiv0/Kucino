@@ -95,6 +95,43 @@ export function meshOf(model: Model, part: Part): Mesh {
   }
   return { points, faces: Uint32Array.from(values(model, part.indices, true)) }
 }
+/** How much each corner of a clear thing hides of what lies behind it, as tools/plated wrote it, and the average. */
+const CLEAR = z.looseObject({ clear: z.literal(1) })
+export function hiddenOf(model: Model, { material, attributes: { COLOR_0 } }: Part) {
+  if (!CLEAR.safeParse(material.extras).success) return null
+  if (COLOR_0 === undefined) throw new Error('Missing colours')
+  const all = values(model, COLOR_0)
+  const own = Float32Array.from({ length: all.length / 4 }, (_, i) => all[i * 4 + 3] ?? 1)
+  return { values: own, mean: own.reduce((sum, v) => sum + v, 0) / Math.max(1, own.length) }
+}
+/** Which pictures a part wears for its colour, its shine and its bumps, by their place in the file. */
+export function picturesOf({ doc }: Model, { material }: Part) {
+  const look = material.pbrMetallicRoughness
+  const image = (at?: { index: number }) => at && doc.textures?.[at.index]?.source
+  // Not named in the schema: that would move it in the file, and change every kept model.
+  const shine = texture.optional().parse(look?.metallicRoughnessTexture)
+  const bumps = texture.optional().parse(material.normalTexture)
+  return { colour: image(look?.baseColorTexture), shine: image(shine), bumps: image(bumps) }
+}
+/** Reads one picture of a model, or puts another in its place. */
+export const repaint = {
+  read({ doc, bin }: Model, image: number) {
+    const view = doc.bufferViews[doc.images?.[image]?.bufferView ?? -1]
+    if (!view) throw new Error('Missing picture')
+    const start = view.byteOffset ?? 0
+    return bin.subarray(start, start + view.byteLength)
+  },
+  write(model: Model, image: number, jpeg: Buffer) {
+    const found = model.doc.images?.[image]
+    if (!found) throw new Error('Missing picture')
+    // The old one stays behind in the working copy, and `close` leaves it out.
+    const start = Math.ceil(model.bin.length / 4) * 4
+    model.bin = Buffer.concat([model.bin, Buffer.alloc(start - model.bin.length), jpeg])
+    found.mimeType = 'image/jpeg'
+    found.bufferView =
+      model.doc.bufferViews.push({ buffer: 0, byteOffset: start, byteLength: jpeg.length }) - 1
+  },
+}
 /** Average colour of a part's texture in linear light, for the light it throws on its neighbours. */
 export async function paintOf({ doc, bin }: Model, part: Part): Promise<[number, number, number]> {
   const at = part.material.pbrMetallicRoughness?.baseColorTexture?.index

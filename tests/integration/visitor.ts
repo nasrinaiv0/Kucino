@@ -4,14 +4,27 @@ import { once } from 'node:events'
 import { request } from 'node:http'
 import type { Project } from '../../apps/api/account/project.ts'
 import { app } from '../../apps/api/server.ts'
+import type { PlansTold } from '../../packages/contracts/plan-of.ts'
+import type { Settings } from '../../packages/contracts/settings.ts'
 import type { StandIn } from './supabase.ts'
+
+/** What `POST /v1/demo` answers, as far as the tests read it. */
+export type Opened = {
+  account: string
+  person: { email: string } | null
+  cards: { id: string; version: string }[]
+  settings?: Settings
+  plans?: PlansTold
+}
 
 type After = { after: (done: () => void) => void }
 export type Heard = { status: number; json: unknown; text: string; cookies: string[] }
 
 /** A Kucino server with accounts, kept at a stand-in. Asking for a code takes 60 ms here. */
 export async function kucino(t: After, project: Project | null, clock?: () => number, pace = 60) {
-  const server = app({ db: ':memory:', accounts: project, pace, clock })
+  // The owner console's page is read from its source: these tests need no build.
+  const console = { ownerPages: 'apps/owner', ownerPace: pace }
+  const server = app({ db: ':memory:', accounts: project, pace, clock, ...console })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(() => {
@@ -86,7 +99,7 @@ export function visitor(url: string, from = '') {
     async open() {
       const answer = await it.ask('/v1/demo', 'POST', {})
       assert.equal(answer.status, 200, answer.text)
-      const said = answer.json as { account: string; person: { email: string } | null }
+      const said = answer.json as Opened
       it.profile = said.account
       return said
     },

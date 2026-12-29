@@ -1,0 +1,266 @@
+/*
+ * Two pages side by side, where the window has room for them (shell/shape.ts): a tablet on its
+ * side, an open foldable or iPhone Duo, a desk. What is looked at has the larger part and the
+ * reading side; what is chosen, typed or read stands beside it. Each scrolls by itself.
+ */
+@layer desk {
+  :root[data-panes="2"] {
+    --head: 12px;
+  }
+  /* The tabs of an iPad and the round buttons float over the head, so both panes begin under them. */
+  :root[data-panes="2"][data-bars="head"] {
+    --head: calc(var(--tap) + 16px);
+  }
+
+  /* The chat: dishes, plans and lists on the first side, the talk on the other. */
+  :root[data-panes="2"] .plan {
+    --talk: clamp(330px, 36%, 460px);
+    --edge: 20px;
+    --foot: 0px;
+  }
+  :root[data-panes="2"] .plan .page-scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--talk);
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: 12px;
+    padding: calc(var(--top) + var(--head)) 0 0;
+    overflow: hidden;
+  }
+  :root[data-panes="2"] :is(.plan-talking, .plan-show) {
+    grid-row: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  :root[data-panes="2"] .plan-show {
+    grid-column: 1;
+    padding-bottom: calc(24px + var(--bottom));
+    container: show / inline-size;
+  }
+  /* The dish in 3D takes all that its name and its button leave. These stand in one row below it. */
+  .plan-live {
+    height: clamp(280px, 100svh - var(--top) - var(--head) - 210px, 640px);
+    margin-inline-start: 12px;
+    border-radius: 28px 28px 0 0;
+    overflow: clip;
+  }
+  :root[data-panes="2"] .plan-window:not([hidden]) {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    height: 100%;
+  }
+  .plan-window .plan-live {
+    height: 100%;
+  }
+  .plan-live > .viewer {
+    height: 100%;
+  }
+  :root[data-panes="2"] .plan-show .counter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-panes="2"] .plan-show .counter-text {
+    margin: 0 var(--edge);
+  }
+  :root[data-panes="2"] .plan-window .counter-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+  }
+  .plan-window .facing {
+    text-align: start;
+  }
+  /* The answer: the name, the price and for how many at one side, what can be done at the other. */
+  :root[data-panes="2"] .plan-dishes .counter-text {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 20px;
+    align-items: center;
+    padding-top: 10px;
+  }
+  :root[data-panes="2"] .plan-facing {
+    grid-row: 1 / span 2;
+    justify-items: start;
+    text-align: start;
+  }
+  /* On the counter of a phone the card carries the name. The dish in 3D has none. */
+  :root[data-panes="2"] .plan-live + .counter-text .dish-name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font-size: 1.6rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  :root[data-panes="2"] .plan-dishes .counter-text .primary {
+    min-width: 200px;
+  }
+  .plan-window .counter-text .primary {
+    min-width: 200px;
+  }
+  /* What to buy stands beside the day's meals where the first side is wide enough by itself. */
+  :root[data-panes="2"] .plan-show .plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-panes="2"] .plan-show .plan-side {
+    position: static;
+  }
+  :root[data-panes="2"] .plan-talking {
+    grid-column: 2;
+    height: calc(100% - 76px - var(--bottom) - var(--keyboard, 0px));
+    margin-inline-end: 12px;
+    padding: 6px 0 20px;
+    border-radius: 28px;
+    background: var(--card);
+  }
+  :root[data-panes="2"] .plan .plan-talking > :is(.plan-title, .plan-talk, .plan-start, .plan-privacy) {
+    width: auto;
+    max-width: none;
+    margin-inline: var(--edge);
+  }
+  :root[data-panes="2"] .plan .plan-title {
+    margin-top: 18px;
+    padding-inline-end: 0;
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+  }
+  :root[data-panes="2"] .plan-start {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 14px;
+  }
+  /* A low window, such as an iPhone Duo lying: everything asked, and the answer's button, at once. */
+  @media (max-height: 760px) {
+    :root[data-panes="2"] .plan .plan-title {
+      margin-top: 8px;
+    }
+    :root[data-panes="2"] .plan-start {
+      gap: 6px;
+      margin-top: 6px;
+    }
+    :root[data-panes="2"] .plan-fields {
+      gap: 6px;
+    }
+  }
+  /* The field stands under the talk, which ends before it. */
+  :root[data-panes="2"] .plan .dock > .ask {
+    inset-inline: auto 12px;
+    bottom: calc(10px + var(--bottom));
+    width: calc(var(--talk) - 12px);
+    margin: 0;
+  }
+  :root[data-panes="2"] .plan .composing::before {
+    content: none;
+  }
+
+  /* The settings: the list, and what was opened from it. */
+  .desk {
+    --list: clamp(320px, 38%, 410px);
+    display: grid;
+    grid-template: minmax(0, 1fr) / var(--list) minmax(0, 1fr);
+    gap: 12px;
+    padding-inline-end: 12px;
+  }
+  .desk::before {
+    display: none;
+  }
+  .desk > .page {
+    min-width: 0;
+  }
+  .desk-list {
+    --edge: 16px;
+  }
+  .desk-list .page-head h1 {
+    font-size: 2.1rem;
+  }
+  .desk-list .set-groups {
+    columns: 1;
+  }
+  .desk-list .set-row[aria-current] {
+    background: var(--chosen);
+  }
+  .desk > .desk-detail {
+    --edge: max(20px, (100% - 660px) / 2);
+    height: auto;
+    margin-top: calc(var(--top) + 12px);
+    border-radius: 28px 28px 0 0;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .desk > .desk-detail.reading {
+    background: var(--ground);
+  }
+  /* The way back and the small name belong to a page of its own. */
+  .desk-detail > :is(.back, .top) {
+    display: none;
+  }
+  .desk-detail::before {
+    display: none;
+  }
+  .desk-detail .page-scroll {
+    --top: 0px;
+  }
+  .desk .desk-detail .page-head {
+    margin-top: 28px;
+  }
+  .desk-detail .page-head h1 {
+    font-size: 2.1rem;
+  }
+
+  /* The planner: seven days beside each other, so the whole week is on the screen. */
+  :root[data-panes="2"] .planner {
+    --edge: 20px;
+  }
+  :root[data-panes="2"] .planner .page-scroll {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+    column-gap: 20px;
+    padding-top: calc(var(--top) + var(--head) + 4px);
+    padding-bottom: calc(16px + var(--bottom));
+  }
+  :root[data-panes="2"] .planner .page-head {
+    margin-bottom: 8px;
+  }
+  :root[data-panes="2"] .planner .page-head h1 {
+    font-size: 2.1rem;
+  }
+  :root[data-panes="2"] .planner .week-strip {
+    display: none;
+  }
+  :root[data-panes="2"] .planner .planner-foot {
+    grid-area: 1 / 2;
+    align-self: end;
+    margin-block: 0 8px;
+  }
+  :root[data-panes="2"] .planner .days {
+    grid-area: 2 / 1 / auto / -1;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin-inline: var(--edge);
+    overflow: visible;
+  }
+  :root[data-panes="2"] .planner .day {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: 0;
+  }
+  :root[data-panes="2"] .planner .day h2 {
+    overflow: hidden;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :root[data-panes="2"] .planner .meals {
+    grid-template: repeat(4, minmax(104px, 1fr)) / minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  :root[data-panes="2"] .planner .meal {
+    height: 100%;
+    border-radius: 20px;
+  }
+}

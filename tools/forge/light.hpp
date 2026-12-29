@@ -168,8 +168,11 @@ inline V3 spread(uint32_t i, uint32_t count, double turn) {
     const double r = std::sqrt((i + .5) / count), a = 2.39996322972865332 * i + turn;
     return {r * std::cos(a), r * std::sin(a), std::sqrt(std::max(0., 1 - r * r))};
 }
-/** How much of the sky each spot of the table under a food loses, on a square grid. */
-inline std::vector<float> ground(const std::vector<Body>& bodies, uint32_t size, uint32_t rays, double span) {
+/**
+ * How much of the sky each spot of the table under a food loses, on a square grid. `seat` gathers
+ * the shadow where the dish stands, from 0 to 1, and thins it out where the dish only hangs over.
+ */
+inline std::vector<float> ground(const std::vector<Body>& bodies, uint32_t size, uint32_t rays, double span, double seat = 0) {
     std::vector<std::array<V3, 3>> triangles;
     V3 low{1e9, 1e9, 1e9}, high{-1e9, -1e9, -1e9};
     // Glass throws no shadow here, but it still decides where the table is.
@@ -193,11 +196,16 @@ inline std::vector<float> ground(const std::vector<Body>& bodies, uint32_t size,
         // A hair below the food, so what rests on the table does not hide its own shadow.
         const V3 from{(low.x + high.x) / 2 + x * half, low.y - wide * .002, (low.z + high.z) / 2 + z * half};
         const double turn = (lattice(int(i % size), int(i / size), 3, 5) + 1) * M_PI;
-        double lost = 0;
+        double lost = 0, close = 0;
         for (uint32_t k = 0; k < rays; k++) {
             const V3 d = spread(k, rays, turn);
             const Hit hit = tree.cast(from, {d.x, d.z, d.y}, wide * 2);
             if (hit.face != UINT32_MAX) lost += 1 - .6 * hit.far / (wide * 2);
+            if (seat > 0) close += std::exp(-hit.far / (wide * .045));
+        }
+        if (seat > 0) {
+            const double thin = std::pow(lost / rays, 1.45) * .74 + .42 * std::min(1., close / rays * 1.5);
+            lost = mix(lost, std::min(1., thin) * rays, seat);
         }
         shade[i] = float(lost / rays * rim * rim * (3 - 2 * rim));
     });

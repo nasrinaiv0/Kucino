@@ -11,7 +11,6 @@ import { soonShelf } from '../menu/shelf.ts'
 import { bookCard, bookLink, bookName } from '../menu/table.ts'
 import { readWish } from '../plan/wish.ts'
 import { head } from '../shell/chrome.ts'
-import { glass } from '../shell/material.ts'
 import { meLink } from '../shell/me.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
@@ -20,6 +19,7 @@ import { button, el, icon, language, local, pressed, t, writing } from '../ui.ts
 import { categories } from './categories.ts'
 import { address, type Choice, type Facet, matches, missingKinds, readChoice, valuesOf } from './facets.ts'
 import { dishFilter } from './filter.ts'
+import { flowing } from './flow.ts'
 import { type Entry, nothing, type Shelf, tile } from './results.ts'
 
 type Actions = {
@@ -156,7 +156,8 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
     soonShelf(origin, { title: bookName(menu), link: bookLink(menu), first: TABLE_SHOWN })
   const served = onMenu('vegetarian')
   const inEurope = onMenu('europe')
-  const book = el('section', 'on-table', bookCard('europe', soon))
+  // The second only where both fit beside each other (styles/wide.css).
+  const book = el('section', 'on-table', bookCard('europe', soon), bookCard('vegetarian', soon))
   const filter = dishFilter({
     cards: kitchen.cards,
     choice,
@@ -206,27 +207,32 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
   }
   query.addEventListener('input', show)
   const title = t('Explore', 'Tuklasin', 'Esplora')
+  const field = el('label', 'material', icon(Search, 18), query)
+  const row = el('div', 'search', field)
+  const scroll = el(
+    'div',
+    'page-scroll',
+    el('header', 'page-head', el('h1', '', title)),
+    row,
+    shelves,
+    kinds.root,
+    filter.summary,
+    note,
+    offline,
+    results,
+    book,
+    inEurope.root,
+    served.root,
+    others.root,
+    waiting.root,
+  )
+  const me = meLink()
+  // First in the page, so a keyboard reaches the filters before all the dishes.
   const root = el(
     'main',
-    'page explore',
-    el(
-      'div',
-      'page-scroll',
-      el('header', 'page-head', el('h1', '', title)),
-      el('div', 'search', glass(el('label', '', icon(Search, 18), query)), glass(filter.root)),
-      shelves,
-      kinds.root,
-      filter.summary,
-      note,
-      offline,
-      results,
-      book,
-      inEurope.root,
-      served.root,
-      others.root,
-      waiting.root,
-    ),
-    head(title, glass(meLink())),
+    `page explore${filter.root.hidden ? ' unfiltered' : ''}`,
+    head(title, ...flowing({ scroll, row, field, filter: filter.root, me }), filter.root, me),
+    scroll,
     actions.bar('explore'),
   )
   show()

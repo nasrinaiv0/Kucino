@@ -1,6 +1,6 @@
 import type { Locale } from './cooking.ts'
 import type { Health } from './health.ts'
-import type { Macro, Nutrition } from './nutrition.ts'
+import type { Held, Macro, Nutrition } from './nutrition.ts'
 import type { Amount, Local } from './recipe.ts'
 
 /**
@@ -64,6 +64,6 @@ export type ServedDraft = Pick<Draft, 'id' | 'serves' | 'minutes'> & {
   nutrition: { amounts: Stated; shares: Record<Macro, number>; source: Nutrition['source'] | null } | null
   /** How healthy it is, from the recipe's own amounts. Null where that cannot be worked out. */
   health: Health | null
-  parts: { name: string | null; lines: { food: string; how: string; measurement: string }[] }[]
+  parts: { name: string | null; lines: { food: string; how: string; measurement: string; held?: Held }[] }[]
   steps: { text: string; minutes: number | null }[]
 }

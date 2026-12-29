@@ -1,0 +1,225 @@
+/*
+ * Where the tabs stand, by the shape of the window (shell/shape.ts): across the foot of a phone,
+ * at the head of an iPad, in a rail at the side of a foldable, an Android tablet or a desk, and
+ * at the side of an iPhone Duo, below its camera. Beside the page they lie over nothing.
+ */
+@layer room {
+  :root:is([data-bars="rail"], [data-bars="left"], [data-bars="right"]) {
+    /* The strip beside the page. A Duo keeps one free for its camera and clock already. */
+    --strip: calc(var(--slim) + 20px);
+    --slim: 52px;
+  }
+  :root[data-bars="rail"] #app:has(.tabs) {
+    padding-inline-start: calc(var(--strip) + var(--start));
+  }
+  :root {
+    --start: var(--left);
+  }
+  [dir="rtl"]:root {
+    --start: var(--right);
+  }
+  :root[data-bars="right"] #app {
+    padding-right: max(var(--right), var(--strip));
+    --side: max(var(--right), var(--strip));
+  }
+  :root[data-bars="left"] #app {
+    padding-left: max(var(--left), var(--strip));
+    --side: max(var(--left), var(--strip));
+  }
+  :root[data-bars="rail"] #app {
+    --side: calc(var(--strip) + var(--start));
+  }
+
+  /* The tabs in a column. */
+  :root:is([data-bars="rail"], [data-bars="left"], [data-bars="right"]) {
+    .page:has(.tabs) {
+      --foot: var(--lifted);
+      --under: 0px;
+      overflow: visible;
+    }
+    .page:has(.composing) {
+      --foot: calc(var(--lifted) + 62px);
+    }
+    .page .dock {
+      display: block;
+      padding: 0;
+    }
+    .page .dock > .seat {
+      position: absolute;
+      bottom: 0;
+      width: var(--slim);
+      height: min(var(--count, 5) * 64px, 100dvh - var(--top) - 24px);
+    }
+    .page .dock > .ask {
+      position: absolute;
+      inset-inline: 0;
+      bottom: var(--lifted);
+      width: min(460px, 100% - 2 * var(--edge));
+      margin-inline: auto;
+    }
+    .page .tabs {
+      grid-template: repeat(var(--count), minmax(0, 1fr)) / minmax(0, 1fr);
+    }
+    /* They lie over nothing, so they never need to fold. */
+    .folded .tabs {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+    .page .fold {
+      display: none;
+    }
+    .tab-pill {
+      --tall: calc((100% - 8px) / var(--count));
+      inset: calc(4px + var(--at) * var(--tall)) 4px auto;
+      width: auto;
+      height: var(--tall);
+      animation-name: tab-climb;
+    }
+    .tab-drop {
+      top: calc((100% - 8px) / var(--count) / -2 - 20px);
+      left: -10px;
+      width: calc(100% + 20px);
+      height: calc((100% - 8px) / var(--count) + 40px);
+    }
+    .tab-row > i {
+      transform: translateY(calc(var(--place) - var(--at, 0px)));
+    }
+  }
+  /* A rail stands in the middle of its side, measured by the page and not by the foot of it. */
+  :root[data-bars="rail"] {
+    .page:has(.tabs) .dock {
+      position: static;
+    }
+    .page .dock > .seat {
+      inset-inline-start: calc((var(--side) - var(--start) - var(--slim)) / 2 - var(--side) + var(--start));
+      top: 0;
+      bottom: 0;
+      z-index: 3;
+      margin-block: auto;
+    }
+    .page .dock > .ask {
+      z-index: 3;
+    }
+  }
+  /* Beside two panes the round buttons go into the rail as well: at the head they would lie on one. */
+  :root[data-bars="rail"][data-panes="2"] {
+    .page:has(.tabs) > .top {
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      top: calc(12px + var(--top));
+      inset-inline: calc((var(--side) + var(--corner)) / -2) auto;
+      width: var(--corner);
+      height: auto;
+    }
+    .page:has(.tabs) > .top > .top-name {
+      display: none;
+    }
+    .page .dock > .seat {
+      top: calc(var(--top) + 2 * var(--corner) + 28px);
+    }
+  }
+  /* A Duo has the tabs low at its side: above them are the camera, the clock and the page's buttons. */
+  :root[data-bars="right"] .page .dock > .seat {
+    right: calc((var(--side) + var(--slim)) / -2);
+    bottom: max(16px, var(--bottom));
+  }
+  :root[data-bars="left"] .page .dock > .seat {
+    left: calc((var(--side) + var(--slim)) / -2);
+    bottom: max(16px, var(--bottom));
+  }
+  :root:is([data-bars="left"], [data-bars="right"]) {
+    .top {
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      top: calc(max(8px, var(--clear)) + var(--top));
+      width: var(--corner);
+      height: auto;
+    }
+    .top-name {
+      display: none;
+    }
+    /* Nothing is left at the head for the page to melt under. */
+    .page:has(> .top)::after {
+      height: calc(var(--top) + 20px);
+    }
+  }
+  :root[data-bars="right"] .top {
+    inset-inline: auto;
+    right: calc((var(--side) + var(--corner)) / -2);
+    left: auto;
+  }
+  :root[data-bars="left"] .top {
+    left: calc((var(--side) + var(--corner)) / -2);
+    right: auto;
+  }
+
+  /* An iPad has them at the head, in the middle, with their names. */
+  :root[data-bars="head"] {
+    .page:has(.tabs) {
+      --foot: var(--lifted);
+      --under: 0px;
+    }
+    .page:has(.composing) {
+      --foot: calc(var(--lifted) + 62px);
+    }
+    .page:has(.tabs) .page-scroll {
+      padding-top: calc(var(--top) + var(--tap) + 12px);
+    }
+    .page .dock > .seat {
+      position: absolute;
+      top: calc(8px + var(--top));
+      left: 50%;
+      width: min(540px, 100% - 2 * (2 * var(--tap) + 24px));
+      height: 48px;
+      translate: -50%;
+      z-index: 3;
+    }
+    .page:has(.tabs) .dock {
+      position: static;
+      padding: 0;
+    }
+    .page .dock > .ask {
+      position: absolute;
+      inset-inline: 0;
+      bottom: var(--lifted);
+      margin-inline: auto;
+    }
+    .page:has(.tabs) .top-name {
+      display: none;
+    }
+    .folded .tabs {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+    .page .fold {
+      display: none;
+    }
+    .tab-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+    .tab-link svg {
+      width: 20px;
+      height: 20px;
+    }
+    .tab-name {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      font-weight: 650;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+  }
+  @keyframes tab-climb {
+    from {
+      transform: translateY(calc(var(--from, 0) * 100%));
+    }
+  }
+}

@@ -15,6 +15,10 @@ export type Call = {
   /** Whether the person of the token still has an account. */
   here: boolean
   gone: () => void
+  /** What the token says of the second factor and of its sign-in, and whether there is no token at all. */
+  aal?: string
+  session?: string
+  anon?: boolean
 }
 type Row = Record<string, unknown> & { user_id: string }
 const refuse = (status: number, code: string, message = '') => ({ status, body: { code, message } })
@@ -26,6 +30,13 @@ export function memoryRows() {
     week_plans: [],
     cooking_sessions: [],
     cooking_history: [],
+  }
+  /** What the owner set, and the plans of people by id: for a test to fill. */
+  const settings: unknown = {}
+  const owner = {
+    settings,
+    plans: new Map<string, { source: string; until: string | null }>(),
+    joined: new Map<string, string>(),
   }
   let tick = 0
   const matching = (rows: Row[], { query, me }: Call) =>
@@ -77,6 +88,25 @@ export function memoryRows() {
 
   function ask(call: Call): Reply {
     const { method, name, query, body, me } = call
+    if (name === 'rpc/kucino_settings') return { status: 200, body: owner.settings }
+    if (name === 'rpc/my_plan') {
+      if (!call.here) return { status: 200, body: [] }
+      const plan = owner.plans.get(me)
+      const runs = plan && (plan.until === null || Date.parse(plan.until) > Date.now())
+      if (!owner.joined.has(me)) owner.joined.set(me, new Date().toISOString())
+      const joined = owner.joined.get(me)
+      return {
+        status: 200,
+        body: [
+          {
+            plan: runs ? 'premium' : 'free',
+            source: runs ? plan.source : null,
+            until: runs ? plan.until : null,
+            joined,
+          },
+        ],
+      }
+    }
     if (name === 'rpc/finish_cooking') return call.here ? finish(call) : refuse(404, 'PT404')
     if (name === 'rpc/delete_my_account') {
       for (const [table, rows] of Object.entries(tables))
@@ -129,5 +159,5 @@ export function memoryRows() {
     }
     return refuse(405, 'PGRST117')
   }
-  return { ask, tables }
+  return { ask, tables, owner }
 }

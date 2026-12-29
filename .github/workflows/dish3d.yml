@@ -1,0 +1,90 @@
+# Builds dishes in 3D on a clean computer, as tools/dish3d/METHOD.md tells it: setup.sh, then make.sh of the
+# dishes whose bodies file a pull request changes, at most four, or of fabada_asturiana if it changes none.
+# The sheets are kept with the run for 7 days, so that a dish can be judged without building it.
+# No secret is read and nothing is published. The runners cost nothing while the repository is public;
+# if it ever becomes private, the jobs do not start, so that no bill can come from here.
+name: Dishes in 3D
+
+on:
+  pull_request:
+    paths:
+      - tools/dish3d/**
+      - tools/plated/**
+      - tools/forge/**
+      - .github/workflows/dish3d.yml
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: dish3d-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dishes:
+    name: Which dishes
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      dishes: ${{ steps.list.outputs.dishes }}
+    steps:
+      - id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files?per_page=100" \
+            --jq '.[] | select(.status != "removed") | .filename' > files.txt
+          sed -nE 's#^tools/dish3d/bodies/([a-z]+(_[a-z]+)*)\.json$#\1#p' files.txt > changed.txt
+          # The dish everybody compares with comes first when there are more than four.
+          { grep -x fabada_asturiana changed.txt || true; grep -vx fabada_asturiana changed.txt || true; } > all.txt
+          [ -s all.txt ] || echo fabada_asturiana > all.txt
+          head -4 all.txt | jq -Rnc '[inputs]' | sed 's/^/dishes=/' >> "$GITHUB_OUTPUT"
+          {
+            echo "Built here: $(head -4 all.txt | paste -sd ' ')"
+            echo
+            echo "Changed too, but not built: $(tail -n +5 all.txt | paste -sd ' ')"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  make:
+    name: ${{ matrix.dish }}
+    needs: dishes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        dish: ${{ fromJSON(needs.dishes.outputs.dishes) }}
+    env:
+      DISH: ${{ matrix.dish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node 24 and Python 3.13
+        run: |
+          node=$(ls -d "$RUNNER_TOOL_CACHE"/node/24.*/x64/bin | sort -V | tail -1)
+          python=$(ls -d "$RUNNER_TOOL_CACHE"/Python/3.13.*/x64/bin | sort -V | tail -1)
+          printf '%s\n' "$node" "$python" >> "$GITHUB_PATH"
+          "$node/node" --version && "$python/python3.13" --version
+      - name: Set up
+        run: bash tools/dish3d/setup.sh --system
+      - name: Make the dish
+        run: bash tools/dish3d/make.sh "$DISH"
+      - name: Turn it
+        run: bash tools/dish3d/turn.sh "$DISH"
+      # Also when it failed: the outlines and the rim tell why.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: dish3d-${{ matrix.dish }}
+          path: |
+            .cache/dish3d/one/*.jpg
+            .cache/dish3d/turn/*.jpg
+            .cache/dish3d/seen/*/parts.jpg
+            .cache/dish3d/seen/*/vessel.jpg
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7

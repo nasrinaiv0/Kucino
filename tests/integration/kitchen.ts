@@ -235,7 +235,7 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
       assert.equal((await guest.ask('/v1/me/bookmarks/adobo', 'PUT', { version })).status, 200)
       // Signed in with a token that is still good: recipes go on, rows have to wait.
       assert.equal((await phone.ask('/v1/recipes')).status, 200)
-      assert.deepEqual((await phone.open()).person, { email: ANA })
+      assert.deepEqual((await phone.open()).person, { id: supabase.id(ANA), email: ANA })
       for (const [path, method] of [
         ['/v1/me/bookmarks', 'GET'],
         ['/v1/me/week', 'GET'],
@@ -322,7 +322,7 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
         [await kept(tablet), (await tablet.ask('/v1/me/week')).json],
         [[0, 0, 0], { revision: 0, days: {} }],
       )
-      assert.deepEqual((await phone.open()).person, { email: ANA })
+      assert.deepEqual((await phone.open()).person, { id: supabase.id(ANA), email: ANA })
       // "Erase my data" as before: this device is a new guest afterwards.
       await fill()
       assert.equal((await phone.ask('/v1/demo', 'DELETE')).status, 200)
@@ -393,7 +393,9 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
       assert.doesNotMatch(logged.join('\n'), /@kucino\.test|eyJ/)
       // An error never repeats an address, and no answer carries what the project said in its own words.
       for (const one of heard)
-        if (one.includes('"request_id"')) assert.doesNotMatch(one, /@|otp_expired|PGRST|PT4|42501/)
+        if (one.includes('"request_id"'))
+          // The number of the request is made by chance and may hold any digits.
+          assert.doesNotMatch(one.replace(/"request_id":"[^"]*"/g, ''), /@|otp_expired|PGRST|PT4|42501/)
     },
   )
 }

@@ -9,7 +9,12 @@ export const meName = () => t('Me', 'Ako', 'Io')
 export const settingsName = () => t('Settings', 'Mga setting', 'Impostazioni')
 /** The pages that lie beside the tabs: about the person, about the app, and the app's papers. */
 export const isBeside = (kind: string | undefined) =>
-  kind === 'profile' || kind === 'settings' || kind === 'account' || kind === 'legal' || kind === 'help'
+  kind === 'profile' ||
+  kind === 'settings' ||
+  kind === 'account' ||
+  kind === 'legal' ||
+  kind === 'help' ||
+  kind === 'premium'
 function round(href: string, name: string, glyph: Glyph, cls: string) {
   const link = el('a', `circle ${cls}`.trim(), icon(glyph))
   link.href = href

@@ -1,22 +1,32 @@
 import { mkdirSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { createServer, type ServerResponse } from 'node:http'
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { z } from 'zod'
 import { scaleRecipe, validPortions } from '../../packages/calculation/scale.ts'
 import { GUEST } from '../../packages/contracts/account.ts'
 import { demoAvailability } from '../../packages/domain/availability.ts'
 import { publicFile } from '../../packages/domain/legal.ts'
-import { callerOf, hostedCaller } from './account/caller.ts'
+import { Brake } from './account/brake.ts'
+import { type Block, callerOf, hostedCaller } from './account/caller.ts'
 import { Accounts } from './account/door.ts'
 import { type Project, readProject } from './account/project.ts'
 import { door, forEverybody, keptWeek, said, whoIs } from './account/routes.ts'
+import { Standings } from './account/standing.ts'
 import { away } from './account/wire.ts'
 import { Catalog } from './catalog.ts'
 import { Drafts } from './drafts.ts'
 import { body, error, guard, HostedProfiles, Profiles, reply } from './http.ts'
 import { digest } from './media.ts'
+import { Minute } from './minute.ts'
+import { ownerRoutes } from './owner/routes.ts'
 import { Planner } from './plans.ts'
 import * as request from './requests.ts'
+import { dishOf, forPlan, hidden, mayHeart, partOff, planNeeded, shown } from './settings/apply.ts'
+import { everyDish } from './settings/dishes.ts'
+import { PublicSettings } from './settings/reader.ts'
+import { fromStore, openShop, shopRoutes, storeNotice } from './shop/routes.ts'
+import { readShop, type ShopSettings } from './shop/settings.ts'
+import type { Shop } from './shop/shop.ts'
 import { Store, StoreError } from './store.ts'
 
 const types: Record<string, string> = {
@@ -50,6 +60,11 @@ function parts(route: string, count: number) {
   return route.split('/').filter(Boolean).length === count
 }
 const missing = () => new StoreError(404, 'unavailable')
+/**
+ * Calls of one caller in a minute. There is no count for everybody together: a few callers would
+ * use it up within their own, and it would stop the app for all the others.
+ */
+const PER_CALLER = 1200
 
 type Options = {
   db: string
@@ -61,6 +76,15 @@ type Options = {
   /** How long asking for a code takes, and what time it is. Only a test says otherwise. */
   pace?: number
   clock?: () => number
+  /** Where the owner console's page is, and how long its password check takes. */
+  ownerPages?: string
+  ownerPace?: number
+  /** The blocks of a proxy that stands before the host, if any (account/caller.ts). */
+  proxies?: readonly Block[]
+  /** In-app purchases. Without it nothing is sold, and every address of the shop says so. */
+  shop?: ShopSettings | null
+  /** Only a test builds the shop itself, to stand in for the stores and the table. */
+  shopOf?: (changed: (person: string) => void) => Shop
 }
 export function app(options: Options) {
   const catalog = options.catalog ?? new Catalog()
@@ -68,13 +92,37 @@ export function app(options: Options) {
     ? new HostedProfiles()
     : new Profiles(options.db === ':memory:' ? null : `${options.db}.profiles`)
   const store = new Store(options.db, (_, id, version) => catalog.allowed(id, version))
-  const planner = new Planner(() => catalog.recipes())
+  const dishes = everyDish(catalog)
+  const menu = new Set(dishes.map(({ id }) => id))
+  // Read with the publishable key, kept a minute, and never waited for (settings/reader.ts).
+  const settings = new PublicSettings(options.accounts ?? null, {
+    known: (id) => menu.has(id),
+    now: options.clock,
+  })
+  const planner = new Planner(() => shown(settings.now(), catalog.recipes()))
   const drafts = new Drafts()
   const accounts = options.accounts
     ? new Accounts(options.accounts, { secure: !!options.hosts, pace: options.pace, now: options.clock })
     : null
-  let windowStart = 0,
-    requests = 0
+  const standings = options.accounts
+    ? new Standings(options.accounts, () => settings.now(), options.clock)
+    : null
+  const owner = options.accounts
+    ? ownerRoutes(options.accounts, {
+        ...{ secure: !!options.hosts, dishes, changed: () => settings.fresh() },
+        ...{ pages: options.ownerPages, pace: options.ownerPace, now: options.clock },
+      })
+    : null
+  // A purchase that was written or taken back is asked for anew, not answered from a minute ago.
+  const planChanged = (person: string) => standings?.forget(person)
+  const shop = options.shopOf?.(planChanged) ?? openShop(options.shop ?? null, planChanged)
+  const clock = options.clock ?? Date.now
+  const from = (req: IncomingMessage) =>
+    options.hosts
+      ? hostedCaller(req.headers['x-forwarded-for'], req.headers['cf-connecting-ip'], options.proxies)
+      : callerOf(req.socket.remoteAddress)
+  const minute = new Minute(clock)
+  const shopBrake = new Brake(clock)
   const server = createServer(
     { maxHeaderSize: 8192, requestTimeout: 10000, headersTimeout: 9000 },
     async (req, res) => {
@@ -82,11 +130,21 @@ export function app(options: Options) {
         const url = guard(req, res, options.hosts)
         const path = url.pathname,
           method = req.method
-        if (Date.now() - windowStart > 60000) {
-          windowStart = Date.now()
-          requests = 0
+        const caller = from(req)
+        if (path.startsWith('/v1/shop/')) {
+          // Switched off: not even an answer that tells a store from a stranger.
+          if (!shop) throw new StoreError(404, 'shop_unavailable')
+          // The stores have a count of their own (shop/routes.ts): a flood there cannot stop the
+          // app, nor the app them, nor junk a store's own word.
+          if (fromStore(method, path))
+            return reply(res, await storeNotice(shop, req, path, caller, clock(), minute))
         }
-        if (++requests > 3600) throw new StoreError(429, 'rate_limit')
+        // By caller, so that a flood from one place ends there and takes nothing from anybody else.
+        // High enough for an office behind one address, and for a proxy's address that many people
+        // share (account/caller.ts). Pictures, models and pages are counted apart.
+        const calls = path.startsWith('/v1/') || path.startsWith('/owner/v1/')
+        const [kind, most] = calls ? ['calls', PER_CALLER] : ['files', 6 * PER_CALLER]
+        if (minute.add(`${kind} ${caller}`) > most) throw new StoreError(429, 'rate_limit')
         if (path.startsWith('/media/') && method === 'GET') {
           // Pictures and models are handed out to the guest profile, which a signed-in person keeps.
           const record = catalog.asset(req.url ?? '', profiles.actor(req) ?? 'guest')
@@ -106,17 +164,22 @@ export function app(options: Options) {
           res.end(data)
           return
         }
+        if (path === '/owner' || path.startsWith('/owner/')) {
+          // No project, no console: not even its page.
+          if (!owner) throw missing()
+          return await owner(req, res, url, caller)
+        }
         if (!path.startsWith('/v1/')) {
           if (method !== 'GET') throw missing()
           await staticFile(path, res)
           return
         }
         const guest = profiles.actor(req)
-        const caller = options.hosts
-          ? hostedCaller(req.headers['x-forwarded-for'])
-          : callerOf(req.socket.remoteAddress)
         // Recipes and cooking never wait for the project that keeps accounts, awake or asleep.
-        const open = forEverybody(method, path)
+        const set = settings.now()
+        const asked = dishOf(path)
+        // Except a dish that is only for a plan: there the server has to know who asks.
+        const open = forEverybody(method, path) && !(standings && asked && forPlan(set, asked))
         const signed = await whoIs(accounts, req, res, caller, !open)
         const person = signed === 'away' ? null : signed
         // Signed in, a person is who their checked token says. Otherwise the guest of this device.
@@ -126,6 +189,7 @@ export function app(options: Options) {
           path.startsWith('/v1/me/') ||
           path.startsWith('/v1/cooking-sessions') ||
           path === '/v1/account' ||
+          path.startsWith('/v1/shop/') ||
           (path === '/v1/demo' && method === 'DELETE')
         if (path === '/v1/account/leave' && signed === 'away')
           return reply(res, await door(accounts, req, res, path, null, caller))
@@ -142,7 +206,22 @@ export function app(options: Options) {
           throw new StoreError(401, 'changed_profile')
         if (path.startsWith('/v1/account'))
           return reply(res, await door(accounts, req, res, path, person, caller))
+        // Only for who is signed in, as their checked token says. The page names nobody.
+        if (path.startsWith('/v1/shop/'))
+          return reply(res, await shopRoutes(shop, req, path, person?.id ?? null, clock(), shopBrake))
         const mine = person && accounts ? accounts.kitchen(person, catalog) : null
+        const off = partOff(set, method, path)
+        if (off === 'quiet') return reply(res, [])
+        if (off) throw missing()
+        /** A dish that is hidden is not there. One that is only for a plan needs one that runs. */
+        const served = async (dish: string) => {
+          if (hidden(set, dish)) throw missing()
+          if (!standings || !forPlan(set, dish)) return
+          // Whoever cannot be told just now is not told to buy a plan they may have.
+          const runs = signed === 'away' ? null : await standings.premium(person)
+          if (runs === null) throw away()
+          if (!runs) throw planNeeded()
+        }
         if (path === '/v1/demo') {
           if (method === 'POST') {
             await body(req, z.strictObject({}))
@@ -153,13 +232,15 @@ export function app(options: Options) {
               until = Math.min(profiles.session(req)?.until ?? Infinity, serverNow + 86400000)
             return reply(res, {
               account,
-              cards: catalog.cards(profile),
+              cards: shown(set, catalog.cards(profile)),
               serverNow,
               until,
               availability: demoAvailability,
               person: here && said(here),
               accounts: !!accounts,
               guest: GUEST,
+              // Only where there is a project: without one the answer is as it always was.
+              ...(standings ? { settings: set, plans: await standings.told(here) } : {}),
             })
           }
           if (method === 'DELETE') {
@@ -176,8 +257,9 @@ export function app(options: Options) {
         }
         const [, , group = '', id = '', action = '', version = '', suffix = ''] = path.split('/')
         if (method === 'GET' && group === 'recipes') {
-          if (!id) return reply(res, catalog.cards(guest ?? 'guest'))
+          if (!id) return reply(res, shown(set, catalog.cards(guest ?? 'guest')))
           if (action !== 'versions' || !version || !parts(path, suffix ? 6 : 5)) throw missing()
+          await served(id)
           const recipe = catalog.recipe(id, version)
           if (suffix === 'scene') {
             const tier = z.enum(['lite', 'full']).parse(url.searchParams.get('tier') ?? 'full')
@@ -196,6 +278,7 @@ export function app(options: Options) {
         }
         if (method === 'GET' && group === 'menu' && id && parts(path, 3)) {
           const { portions, locale } = request.served.parse(Object.fromEntries(url.searchParams))
+          await served(id)
           return reply(res, drafts.serve(id, locale, portions))
         }
         // What follows is the same for everybody, so whoever cannot be told just now, and has no
@@ -210,13 +293,23 @@ export function app(options: Options) {
         if (path === '/v1/popular' && method === 'GET')
           return reply(res, options.hosts ? [] : store.popular(catalog.kin()))
         if (!actor) throw missing()
-        if (path === '/v1/me/week') return reply(res, await keptWeek(mine, req))
+        // What this person may keep: asked for only where something is about to be kept.
+        const held = async () => (standings ? standings.of(person) : null)
+        if (path === '/v1/me/week')
+          return reply(res, await keptWeek(mine, req, req.method === 'PUT' ? await held() : null))
         // A signed-in person's things are their own rows in the database, a guest's are here.
         const kept = mine ?? store
         if (group === 'me' && id === 'bookmarks') {
           if (!action && method === 'GET' && parts(path, 3)) return reply(res, await kept.bookmarks(actor))
           if (action && parts(path, 4) && (method === 'PUT' || method === 'DELETE')) {
             const pin = method === 'PUT' ? await body(req, request.pin) : null
+            const may = pin ? await held() : null
+            if (may?.go === 'plan' || may?.limits?.hearts)
+              mayHeart(
+                may,
+                (await kept.bookmarks(actor)).map(({ recipeId }) => recipeId),
+                action,
+              )
             await kept.bookmark(actor, action, pin?.version ?? null)
             return reply(res, await kept.bookmarks(actor))
           }
@@ -234,6 +327,7 @@ export function app(options: Options) {
             const key = z.uuid().parse(req.headers['idempotency-key'])
             if (!id && parts(path, 2)) {
               const start = await body(req, request.start)
+              await served(start.recipeId)
               const recipe = catalog.recipe(start.recipeId, start.version)
               if (!validPortions(recipe, start.portions)) throw new StoreError(422, 'invalid_portions')
               return reply(
@@ -268,7 +362,7 @@ if (import.meta.main) {
   mkdirSync('.cache', { mode: 0o700, recursive: true })
   const db = process.env.KUCINO_TEST === '1' ? ':memory:' : '.cache/recipes.sqlite'
   // No accounts unless a project is named. A stand-in on this machine may be named here too.
-  const server = app({ db, accounts: readProject(process.env, true) })
+  const server = app({ db, accounts: readProject(process.env, true), shop: readShop(process.env) })
   server.listen(port, '127.0.0.1', () => console.log(`Kucino local demo http://127.0.0.1:${port}`))
   for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => server.close())
 }

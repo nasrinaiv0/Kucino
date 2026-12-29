@@ -10,6 +10,7 @@ import { introLibrary } from './intro.ts'
 import { legalPages } from './legal.ts'
 import { licences, shipped } from './licences.ts'
 import { menuLibrary, records } from './menu.ts'
+import { ownerSite } from './owner.ts'
 import { photoLibrary } from './photos.ts'
 import { plateLibrary } from './plates.ts'
 import { release } from './release.ts'
@@ -158,9 +159,16 @@ const sheets = [
   'styles/hearts',
   'styles/me',
   'styles/settings',
+  'styles/flow',
   'styles/health',
   'styles/account',
+  'styles/plans',
   'styles/shapes',
+  'styles/room',
+  'styles/desk',
+  'styles/wide',
+  'styles/beside',
+  'styles/cooking',
   'styles/air',
   'styles/ask',
   'styles/legal',
@@ -236,9 +244,12 @@ const APART = [
   'apps/mobile/settings/index.ts',
   'apps/mobile/settings/erase.ts',
   'apps/mobile/week/shop.ts',
+  'apps/mobile/plan/page.ts',
   'apps/mobile/account/page.ts',
   'apps/mobile/account/limit.ts',
   'apps/mobile/week/sync.ts',
+  'apps/mobile/plans/open.ts',
+  'apps/mobile/plans/unsure.ts',
 ]
 const kept = (input: string) => input.startsWith('content/legal/') || APART.includes(input)
 for (const [name, output] of entries) if (Object.keys(output.inputs).some(kept)) include(name)
@@ -302,4 +313,5 @@ await emit(
 )
 // Older builds may still lie in the same folder, so what belongs to this one is written down.
 await writeFile('build/files.json', JSON.stringify([...made].sort()))
+await ownerSite()
 console.log('Shell', version)

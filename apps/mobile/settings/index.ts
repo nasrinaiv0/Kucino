@@ -3,8 +3,10 @@ import { ACCOUNT } from '../account/door.ts'
 import type { Kitchen } from '../data.ts'
 import { backName, ME, SETTINGS, stepBack } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
+import { panes } from '../shell/room.ts'
 import { openedFrom } from '../shell/trail.ts'
 import { dataPage } from './data.ts'
+import { deskPage } from './desk.ts'
 import { LOOK, lookPage } from './look.ts'
 import { settingsPage } from './page.ts'
 import { DATA } from './words.ts'
@@ -29,6 +31,11 @@ export function settingsAt(address: string, before: string, kitchen: Kitchen, ac
   const { href, behind } = openedFrom(known, READING.test(before) ? '' : before, ME)
   const back = stepBack(href, backName(href))
   const { account, ...doing } = actions
+  if (panes() === 2 && known !== ACCOUNT) {
+    // Side by side the list is always there. Nothing opened yet, it stands beside the look.
+    const open = known === DATA ? dataPage(kitchen, back) : lookPage(back)
+    return { page: deskPage(listed(before, actions), open, known === DATA ? DATA : LOOK), behind }
+  }
   const page: Page =
     known === ACCOUNT && account
       ? account(back, () => back.click())
@@ -38,4 +45,13 @@ export function settingsAt(address: string, before: string, kitchen: Kitchen, ac
           ? dataPage(kitchen, back)
           : settingsPage({ ...doing, back, from: before })
   return { page, behind }
+}
+/** The list for the first side, whose arrow leads out of the settings altogether. */
+function listed(before: string, { account: _, ...doing }: Actions) {
+  const { href } = openedFrom(SETTINGS, '', ME)
+  return settingsPage({ ...doing, back: stepBack(href, backName(href)), from: before })
+}
+/** A page to read, beside the list it was opened from. */
+export function readingDesk(reading: Page, address: string, before: string, actions: Actions) {
+  return deskPage(listed(before, actions), reading, address)
 }

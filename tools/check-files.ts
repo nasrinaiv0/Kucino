@@ -7,6 +7,14 @@ const list = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude
 })
   .split('\0')
   .filter(Boolean)
+/**
+ * Addresses a test hands over to see them refused, which only look like a name and a password.
+ * That exact text is left out, so a real credential in the same file still fails.
+ */
+const HARMLESS: Readonly<Record<string, string>> = {
+  'tests/native/urls.txt': '127.0.0.1:4173',
+  'tests/integration/account.test.ts': 'user:pass@',
+}
 const suspect: string[] = []
 for (const name of list) {
   if (!lstatSync(name, { throwIfNoEntry: false })?.isFile()) continue
@@ -20,10 +28,8 @@ for (const name of list) {
   }
   if (/\.(?:png|webp|avif|glb)$/.test(name)) continue
   const data = readFileSync(name, 'utf8')
-  // Negative URL cases use the loopback port as apparent userinfo. Only redact
-  // that exact literal here so a real credential in the same fixture still fails.
-  const body =
-    name === 'tests/native/urls.txt' ? data.replaceAll('http://127.0.0.1:4173', 'http://loopback') : data
+  const harmless = HARMLESS[name]
+  const body = harmless ? data.replaceAll(harmless, 'left-out') : data
   if (
     /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|sk-(?:proj-)?|xox[baprs]-)[\w-]{30,}|AKIA[0-9A-Z]{16}|https?:\/\/[^/\s]{1,80}:[^/\s]{1,128}@/i.test(
       body,
