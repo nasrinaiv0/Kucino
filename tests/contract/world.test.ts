@@ -21,14 +21,17 @@ test('source Italian method, locale and exact amounts are independent of the vis
       lines.map(({ ingredientId, name }) => ({ ingredientId, name })),
     )
     // Each also says which allergens it holds, and that is told apart from what it only may hold.
-    for (const { held } of card.ingredients) assert(!held.may.some((name) => held.contains.includes(name)))
+    for (const { held } of card.ingredients) {
+      assert(held)
+      assert(!held.may.some((name) => held.contains.includes(name)))
+    }
     assert(card.title.it)
   }
   const soy = catalog
     .cards('guest')
     .find(({ id }) => id === 'adobo')
     ?.ingredients.find(({ ingredientId }) => ingredientId === 'soy')
-  assert.deepEqual(soy?.held.contains, ['soy', 'wheat'])
+  assert.deepEqual(soy?.held?.contains, ['soy', 'wheat'])
 })
 test('public-domain exceptions are pinned to specific editions and authors', () => {
   const data = JSON.parse(readFileSync('content/recipes/adobo.json', 'utf8')) as Recipe
