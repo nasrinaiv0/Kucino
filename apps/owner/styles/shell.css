@@ -210,15 +210,14 @@
 }
 .first summary::after {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 6px;
   margin-inline-start: 10px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: translateY(-2px) rotate(45deg);
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 .first[open] summary::after {
-  transform: translateY(2px) rotate(-135deg);
+  transform: rotate(180deg);
 }
 .setup {
   font:
